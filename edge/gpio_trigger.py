@@ -9,7 +9,12 @@ from labscribe.capture.triggers import write_trigger_marker
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Write a critical marker from a GPIO button")
-    parser.add_argument("--pin", type=int, default=17, help="BCM GPIO pin using 3.3V logic")
+    parser.add_argument(
+        "--pin",
+        type=int,
+        default=17,
+        help="platform GPIO pin using 3.3V logic; verify numbering on RDK S100",
+    )
     parser.add_argument("--trigger-dir", default="runtime/triggers")
     parser.add_argument("--bounce-time", type=float, default=0.08)
     return parser

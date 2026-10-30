@@ -2,9 +2,9 @@
 
 面向湿实验的异步多模态记录与报告生成助手。系统按以下链路工作：
 
-> 摄像头与麦克风 -> 香橙派 AI Pro 边缘预处理 -> 主机/服务器 -> 多模态大模型 -> 结构化实验记录
+> 摄像头与麦克风 -> RDK S100（CPU 边缘计算） -> 主机/服务器 -> 多模态大模型 -> 结构化实验记录
 
-仓库当前提供的是**可运行的软件骨架与基线算法**。真实摄像头、GPIO 脚踏开关、昇腾 NPU 模型和云端 API 需要各组在目标硬件上接入。
+仓库当前提供的是**可运行的软件骨架与基线算法**。真实摄像头、GPIO 脚踏开关、RDK S100 边缘程序和云端 API 需要各组在目标硬件上接入。
 
 ## 核心能力
 
@@ -65,7 +65,7 @@ labscribe validate --config configs/default.toml
 configs/          运行时配置
 contracts/        JSON Schema 数据契约
 docs/             架构、协作、排期、汇报与硬件文档
-edge/             香橙派采集、GPIO 触发与板端运行脚本
+edge/             RDK S100 采集、GPIO 触发与板端运行脚本
 host/             ffmpeg、ASR 与时间轴汇入脚本
 hardware/         机位、光学、BOM 与 3D 打印设计说明
 evaluation/       数据集构建、抽样成本与效果评测
@@ -78,11 +78,20 @@ tests/            无硬件可运行的单元测试
 | 角色 | 责任目录 | 主要交付 |
 | --- | --- | --- |
 | 成员 A | `hardware/` | 俯拍机位、补光、拾音、脚踏开关、3D 打印外壳 |
-| 成员 B | `edge/` | 香橙派环境、动态抽帧、ROI、NPU 与硬件编码 |
+| 成员 B | `edge/` | RDK S100（CPU）环境、动态抽帧、ROI 与资源优化 |
 | 成员 C | `host/`、`src/labscribe/report/` | ASR、图文对齐、模型 API 与报告生成 |
 | 成员 D | `evaluation/`、`docs/presentation.md` | 数据集、成本/准确率评测、核验界面与答辩材料 |
 
 详细分工、分支规范和合并要求见 [docs/collaboration.md](docs/collaboration.md) 与 [docs/team.md](docs/team.md)。
+
+## 项目进度与汇报
+
+课程中期汇报、最终汇报和每周进度统一记录在 [`docs/progress/`](docs/progress/README.md)：
+
+- [进度看板](docs/progress/status.md)：阶段、四人工作流、风险和待补证据。
+- [中期汇报](docs/progress/midterm.md)：PPT 结构、Demo、指标和答辩口径。
+- [最终汇报](docs/progress/final.md)：结项交付、结果、限制和复盘。
+- [项目综述与中期规划原文](docs/progress/source/01-project-overview-and-midterm-plan.md)：第一份完整项目文档。
 
 ## 数据与隐私
 
@@ -95,6 +104,6 @@ tests/            无硬件可运行的单元测试
 
 - `edge/capture_runner.py` 需要安装 `.[edge]` 并可访问摄像头。
 - `host/transcribe.py` 需要系统安装 `ffmpeg` 与 Whisper CLI，或替换为 Paraformer 客户端。
-- 昇腾 DVPP、CANN、YOLO 与板端 Whisper 属于后续适配项，不应在未实机验证时宣称已完成。
+- RDK S100 上的轻量 YOLO、板端 Whisper 和长时间 H.264 软编码属于后续适配项，必须先完成 CPU 占用、帧率与温度实测，不应在未验证时宣称已完成。
 - 离线 Mock 报告只用于打通结构，不代表真实模型准确率。
 

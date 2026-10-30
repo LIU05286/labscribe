@@ -60,7 +60,7 @@ test(pipeline): cover orphan critical utterance
 
 - 单元测试：采样器、时间轴、配置和 Prompt，不依赖硬件。
 - 集成测试：带样例时间轴和 Mock 报告后端。
-- 实机测试：摄像头、GPIO、香橙派网络和 API，需要在 PR 中附日志或录屏。
+- 实机测试：摄像头、GPIO、RDK S100 网络和 API，需要在 PR 中附日志或录屏。
 
 ## 密钥与媒体
 

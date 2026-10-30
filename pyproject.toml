@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "labscribe"
 version = "0.1.0"
-description = "Multimodal lab recording and report generation for an Orange Pi + host pipeline"
+description = "Multimodal lab recording and report generation for an RDK S100 + host pipeline"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []

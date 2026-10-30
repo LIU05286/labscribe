@@ -7,5 +7,5 @@ Microphone,USB microphone with stable Linux support,1,A,planned,Test lab noise f
 Foot switch,USB HID industrial foot switch,1,A,planned,Preferred over GPIO for MVP
 GPIO button,3.3V pull-up push button,1,A,optional,Never apply 5V to GPIO
 Enclosure filament,Matte white PLA,1 spool,A,planned,Light-blocking walls
-Orange Pi AI Pro,20T 12GB or 24GB,1,B,available,Record image and CANN versions
+RDK S100,CPU edge computing platform,1,B,available,Record OS image and CPU benchmarks
 

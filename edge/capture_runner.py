@@ -31,7 +31,7 @@ def _append_jsonl(path: Path, payload: dict[str, Any]) -> None:
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Capture adaptive keyframes on Orange Pi")
+    parser = argparse.ArgumentParser(description="Capture adaptive keyframes on RDK S100")
     parser.add_argument("--config", required=True, help="TOML configuration path")
     parser.add_argument("--out", required=True, help="session output directory")
     parser.add_argument("--duration", type=float, default=0.0, help="seconds; 0 means until Ctrl+C")
