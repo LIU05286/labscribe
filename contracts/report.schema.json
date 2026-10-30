@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/labscribe/report.schema.json",
+  "title": "LabScribe report metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["experiment_id", "generated_at", "provider", "model", "frame_count", "utterance_count"],
+  "properties": {
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "provider": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "frame_count": { "type": "integer", "minimum": 0 },
+    "utterance_count": { "type": "integer", "minimum": 0 },
+    "critical_event_count": { "type": "integer", "minimum": 0 },
+    "prompt_version": { "type": "string" },
+    "attached_image_count": { "type": "integer", "minimum": 0 }
+  }
+}
+

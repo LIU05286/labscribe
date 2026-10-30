@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Experiment data and generated artifacts
+artifacts/*
+!artifacts/README.md
+data/raw/*
+!data/raw/README.md
+runtime/*
+!runtime/README.md
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.jpg
+*.jpeg
+*.png
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# CAD and slicer caches
+*.3mf.bak
+*.stl.bak
+

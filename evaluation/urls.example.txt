@@ -1,0 +1,3 @@
+# One public or authorized experiment video URL per line.
+# Do not commit downloaded videos. Replace this file locally or use --urls with your own list.
+

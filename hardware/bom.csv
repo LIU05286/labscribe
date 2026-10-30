@@ -1,0 +1,11 @@
+item,specification,quantity,owner,status,notes
+Top-down mount,50-80 cm adjustable C-clamp arm,1,A,planned,Lockable joints and low vibration
+Camera,RealSense D435i or USB 3.0 camera,1,A,planned,Verify Linux UVC support
+Ring light,Shadowless LED with adjustable brightness,1,A,planned,Avoid color cast
+CPL filter,Match camera lens diameter,1,A,planned,Rotate to minimum glare
+Microphone,USB microphone with stable Linux support,1,A,planned,Test lab noise floor
+Foot switch,USB HID industrial foot switch,1,A,planned,Preferred over GPIO for MVP
+GPIO button,3.3V pull-up push button,1,A,optional,Never apply 5V to GPIO
+Enclosure filament,Matte white PLA,1 spool,A,planned,Light-blocking walls
+Orange Pi AI Pro,20T 12GB or 24GB,1,B,available,Record image and CANN versions
+

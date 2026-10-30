@@ -1,0 +1,13 @@
+# Replace the placeholder handles with real GitHub usernames or teams before upload.
+* @member-d
+
+/.github/ @member-d
+/hardware/ @member-a
+/edge/ @member-b
+/host/ @member-c
+/src/labscribe/capture/ @member-b
+/src/labscribe/audio/ @member-c
+/src/labscribe/report/ @member-c
+/evaluation/ @member-d
+/docs/ @member-d
+

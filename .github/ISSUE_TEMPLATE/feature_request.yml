@@ -1,0 +1,38 @@
+name: Feature request
+description: Propose a scoped capability or experiment
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Which experiment or engineering bottleneck does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe inputs, outputs, contracts, and fallback behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Primary area
+      options:
+        - Hardware and optics
+        - Orange Pi edge
+        - Host / ASR / model API
+        - Evaluation and docs
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: List measurable outcomes and a demo artifact.
+    validations:
+      required: true
+

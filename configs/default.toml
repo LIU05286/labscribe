@@ -1,0 +1,44 @@
+[experiment]
+title = "Multimodal lab report assistant"
+operator = ""
+
+[capture]
+camera_index = 0
+width = 1920
+height = 1080
+fps = 30
+warmup_frames = 30
+drain_reads = 3
+baseline_interval_s = 3.0
+burst_interval_s = 0.25
+motion_threshold = 0.08
+blur_threshold = 80.0
+
+[[capture.roi]]
+name = "balance_display"
+x = 1100
+y = 620
+width = 520
+height = 260
+
+[[capture.roi]]
+name = "beaker"
+x = 600
+y = 300
+width = 700
+height = 650
+
+[[capture.roi]]
+name = "reagent_label"
+x = 120
+y = 280
+width = 420
+height = 360
+
+[report]
+provider = "mock"
+model = "qwen-vl-max"
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+asr_provider = "whisper"
+prompt_version = "v1"
+

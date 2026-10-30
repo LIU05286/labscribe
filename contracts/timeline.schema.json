@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/labscribe/timeline.schema.json",
+  "title": "LabScribe timeline",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "frames", "utterances"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["experiment_id", "title"],
+      "properties": {
+        "experiment_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "started_at": { "type": "string" },
+        "operator": { "type": "string" }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/frame" }
+    },
+    "utterances": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/utterance" }
+    }
+  },
+  "$defs": {
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timestamp_s", "path"],
+      "properties": {
+        "timestamp_s": { "type": "number", "minimum": 0 },
+        "path": { "type": "string", "minLength": 1 },
+        "sharpness": { "type": "number", "minimum": 0, "default": 0 },
+        "motion": { "type": "number", "minimum": 0, "default": 0 },
+        "critical": { "type": "boolean", "default": false },
+        "rois": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "capture_reason": { "type": "string", "default": "periodic" }
+      }
+    },
+    "utterance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_s", "end_s", "text"],
+      "properties": {
+        "start_s": { "type": "number", "minimum": 0 },
+        "end_s": { "type": "number", "minimum": 0 },
+        "text": { "type": "string", "minLength": 1 },
+        "critical": { "type": "boolean", "default": false },
+        "source": { "type": "string", "default": "asr" }
+      }
+    }
+  }
+}
+
