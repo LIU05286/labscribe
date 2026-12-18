@@ -37,6 +37,13 @@ class AlignmentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             align_timeline(self.timeline, window_s=-1.0)
 
+    def test_unmatched_ordinary_speech_is_preserved(self) -> None:
+        speech = Utterance(60.0, 61.0, "普通语音")
+        timeline = Timeline(self.timeline.meta, self.timeline.frames, (speech,))
+        orphan = align_timeline(timeline)[-1]
+        self.assertIsNone(orphan.frame)
+        self.assertEqual(orphan.utterances, (speech,))
+
 
 if __name__ == "__main__":
     unittest.main()

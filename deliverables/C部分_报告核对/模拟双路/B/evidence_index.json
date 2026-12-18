@@ -1,0 +1,230 @@
+{
+  "F001": {
+    "type": "image",
+    "start_s": 0.5,
+    "path": "frames/F002.jpg",
+    "parent": null
+  },
+  "F002": {
+    "type": "image",
+    "start_s": 6.0,
+    "path": "frames/F004.jpg",
+    "parent": null
+  },
+  "F003": {
+    "type": "image",
+    "start_s": 8.75,
+    "path": "frames/F006.jpg",
+    "parent": null
+  },
+  "F004": {
+    "type": "image",
+    "start_s": 13.5,
+    "path": "frames/F008.jpg",
+    "parent": null
+  },
+  "F005": {
+    "type": "image",
+    "start_s": 17.0,
+    "path": "frames/F010.jpg",
+    "parent": null
+  },
+  "F006": {
+    "type": "image",
+    "start_s": 21.5,
+    "path": "frames/F012.jpg",
+    "parent": null
+  },
+  "F007": {
+    "type": "image",
+    "start_s": 26.5,
+    "path": "frames/F014.jpg",
+    "parent": null
+  },
+  "F008": {
+    "type": "image",
+    "start_s": 31.0,
+    "path": "frames/F016.jpg",
+    "parent": null
+  },
+  "F009": {
+    "type": "image",
+    "start_s": 34.0,
+    "path": "frames/F018.jpg",
+    "parent": null
+  },
+  "F010": {
+    "type": "image",
+    "start_s": 38.0,
+    "path": "frames/F020.jpg",
+    "parent": null
+  },
+  "F011": {
+    "type": "image",
+    "start_s": 43.0,
+    "path": "frames/F022.jpg",
+    "parent": null
+  },
+  "F012": {
+    "type": "image",
+    "start_s": 46.5,
+    "path": "frames/F024.jpg",
+    "parent": null
+  },
+  "F013": {
+    "type": "image",
+    "start_s": 51.5,
+    "path": "frames/F026.jpg",
+    "parent": null
+  },
+  "F014": {
+    "type": "image",
+    "start_s": 56.25,
+    "path": "frames/F028.jpg",
+    "parent": null
+  },
+  "F015": {
+    "type": "image",
+    "start_s": 59.5,
+    "path": "frames/F030.jpg",
+    "parent": null
+  },
+  "F016": {
+    "type": "image",
+    "start_s": 64.25,
+    "path": "frames/F032.jpg",
+    "parent": null
+  },
+  "F017": {
+    "type": "image",
+    "start_s": 68.25,
+    "path": "frames/F034.jpg",
+    "parent": null
+  },
+  "F018": {
+    "type": "image",
+    "start_s": 73.25,
+    "path": "frames/F036.jpg",
+    "parent": null
+  },
+  "F019": {
+    "type": "image",
+    "start_s": 76.25,
+    "path": "frames/F038.jpg",
+    "parent": null
+  },
+  "F020": {
+    "type": "image",
+    "start_s": 80.25,
+    "path": "frames/F040.jpg",
+    "parent": null
+  },
+  "F021": {
+    "type": "image",
+    "start_s": 83.25,
+    "path": "frames/F042.jpg",
+    "parent": null
+  },
+  "F022": {
+    "type": "image",
+    "start_s": 87.0,
+    "path": "frames/F044.jpg",
+    "parent": null
+  },
+  "F023": {
+    "type": "image",
+    "start_s": 92.5,
+    "path": "frames/F046.jpg",
+    "parent": null
+  },
+  "F024": {
+    "type": "image",
+    "start_s": 96.0,
+    "path": "frames/F048.jpg",
+    "parent": null
+  },
+  "F025": {
+    "type": "image",
+    "start_s": 100.5,
+    "path": "frames/F050.jpg",
+    "parent": null
+  },
+  "F026": {
+    "type": "image",
+    "start_s": 105.0,
+    "path": "frames/F052.jpg",
+    "parent": null
+  },
+  "F027": {
+    "type": "image",
+    "start_s": 108.0,
+    "path": "frames/F054.jpg",
+    "parent": null
+  },
+  "F028": {
+    "type": "image",
+    "start_s": 112.0,
+    "path": "frames/F056.jpg",
+    "parent": null
+  },
+  "F029": {
+    "type": "image",
+    "start_s": 117.0,
+    "path": "frames/F058.jpg",
+    "parent": null
+  },
+  "F030": {
+    "type": "image",
+    "start_s": 120.25,
+    "path": "frames/F060.jpg",
+    "parent": null
+  },
+  "F031": {
+    "type": "image",
+    "start_s": 125.25,
+    "path": "frames/F062.jpg",
+    "parent": null
+  },
+  "F032": {
+    "type": "image",
+    "start_s": 130.0,
+    "path": "frames/F064.jpg",
+    "parent": null
+  },
+  "F033": {
+    "type": "image",
+    "start_s": 133.0,
+    "path": "frames/F066.jpg",
+    "parent": null
+  },
+  "F034": {
+    "type": "image",
+    "start_s": 138.5,
+    "path": "frames/F068.jpg",
+    "parent": null
+  },
+  "F035": {
+    "type": "image",
+    "start_s": 142.75,
+    "path": "frames/F070.jpg",
+    "parent": null
+  },
+  "F036": {
+    "type": "image",
+    "start_s": 146.75,
+    "path": "frames/F072.jpg",
+    "parent": null
+  },
+  "F037": {
+    "type": "image",
+    "start_s": 151.0,
+    "path": "frames/F074.jpg",
+    "parent": null
+  },
+  "F038": {
+    "type": "image",
+    "start_s": 154.25,
+    "path": "frames/F076.jpg",
+    "parent": null
+  }
+}

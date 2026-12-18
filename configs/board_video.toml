@@ -1,0 +1,35 @@
+# 视频回放配置：把视频文件当成采集源，在板端解码 + 抽帧（不依赖摄像头）
+# 原始视频 960x608 @28fps，时长约 155s
+
+[experiment]
+title = "视频回放联调：板端抽帧 + 上游多模态报告"
+operator = "sunrise"
+
+[capture]
+camera_index = 0
+width = 960
+height = 608
+fps = 28
+warmup_frames = 0
+drain_reads = 0
+baseline_interval_s = 3.0
+burst_interval_s = 0.2
+motion_threshold = 0.020   # 这段视频动作密集，阈值调高减少冗余帧
+blur_threshold = 20.0
+motion_pixel_delta = 20
+motion_hold_s = 0.8
+interrupt_on_motion = true
+
+[[capture.cameras]]
+name = "video"
+index = 0
+width = 960
+height = 608
+fps = 28
+
+[report]
+provider = "deepseek"
+model = "deepseek-flash"
+base_url = "https://api.deepseek.com"
+asr_provider = "whisper"
+prompt_version = "v1"

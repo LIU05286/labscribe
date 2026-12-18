@@ -1,0 +1,360 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabScribe · 实验核对</title>
+<style>
+/* ==== LabScribe Review & Final Report — Science.org Editorial Theme ==== */
+:root{
+  --ink:#121212;--ink-2:#2b2b2b;--muted:#6b6b6b;--faint:#9b9b9b;
+  --line:#e2e2e2;--line-2:#cdcdcd;--rule:#121212;
+  --bg:#ffffff;--panel:#f2f2f2;--panel-2:#f8f8f8;
+  --red:#cc2027;--red-dark:#a8161c;--red-tint:#fbecec;
+  --black:#0d0d0d;--ok:#1f6f43;--ok-tint:#eaf4ee;--warn-tint:#fdf6e7;--warn-ink:#8a5300;
+  --sans:"Roboto","Helvetica Neue","Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Times New Roman","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,serif;
+  --logo:"Times New Roman",Didot,"Bodoni 72",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+header,.row,nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Sticky black topbar */
+header{position:sticky;top:0;z-index:30;min-height:64px;background:var(--black);color:#fff;padding:10px max(32px,calc((100vw - 1280px)/2));gap:14px}
+.logo{font-family:var(--logo);font-size:29px;font-weight:400;letter-spacing:-.025em;color:#fff;line-height:1;margin-right:8px}
+.logo span{color:#fff}
+.header-sub{font:700 11.5px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:#b5b5b5;border-left:1px solid #333;padding-left:14px}
+header button{background:transparent;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.07em}
+header button:hover:not(:disabled){background:#242424}
+header .primary,header .primary:hover:not(:disabled){background:var(--red);color:#fff;padding:9px 20px}
+header .primary:hover:not(:disabled){background:var(--red-dark)}
+
+/* Sub-bar breadcrumb */
+.subbar{border-bottom:1px solid var(--line)}
+.subbar-in{max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.subbar-in .red{color:var(--red)}
+.subbar-in span.sep{margin:0 8px;color:var(--faint)}
+
+/* Buttons */
+button{cursor:pointer;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);padding:8px 18px;transition:background .15s,color .15s,border-color .15s}
+button:hover:not(:disabled){background:var(--ink);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.primary:hover:not(:disabled){background:var(--red-dark);border-color:var(--red-dark)}
+
+/* Inputs */
+input,textarea{font:15px/1.6 var(--sans);color:var(--ink);width:100%;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;padding:9px 2px;margin:6px 0;resize:vertical}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--red)}
+input::placeholder,textarea::placeholder{font-family:var(--serif);font-style:italic;color:var(--faint)}
+label{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--ink);margin-top:10px}
+
+/* Main editorial shell */
+main{max-width:1280px;margin:0 auto;padding:32px 32px 56px}
+.grow{flex:1}.bar{justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font:800 32px/1.15 var(--sans);letter-spacing:-.015em;color:var(--ink)}
+h2{font:800 24px/1.22 var(--sans);letter-spacing:-.01em;color:var(--ink);margin-top:8px}
+h3{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+small,.muted{color:var(--muted);font-size:13px}
+#meta{margin-top:8px;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.kicker{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:6px}
+.hero-head{border-top:4px solid var(--rule);padding:14px 0 22px;border-bottom:1px solid var(--line);align-items:flex-end}
+#progress{min-width:220px;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right}
+#progress b{color:var(--ink);font-size:15px}
+progress{display:block;width:100%;height:4px;accent-color:var(--red);margin-top:8px;border:0;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--red)}
+
+/* 2-column layout: left queue + right workbench */
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:40px;margin-top:28px;align-items:start}
+aside,article{background:transparent;border:0;border-radius:0;min-width:0}
+aside{position:sticky;top:84px}
+
+/* Filter tabs */
+nav#filters{padding:0;gap:16px;border-bottom:1px solid var(--line);margin-bottom:0}
+nav#filters button{border:0;border-radius:0;padding:10px 0 11px;margin-bottom:-1px;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font:700 11.5px var(--sans);letter-spacing:.06em}
+nav#filters button:hover{color:var(--ink);background:transparent}
+nav#filters .on{color:var(--ink);border-bottom-color:var(--red)}
+
+/* Bulk toolbar */
+.bulk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;background:var(--panel-2);border-bottom:1px solid var(--line);font-size:11.5px}
+.bulk label{display:inline-flex;align-items:center;gap:6px;margin:0 auto 0 0;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.bulk button{padding:4px 10px;font-size:10.5px}
+.chk{width:15px;height:15px;margin:2px 0 0;padding:0;flex:0 0 auto;cursor:pointer;accent-color:var(--red);border:1px solid var(--ink)}
+
+/* Queue items (Science LATEST NEWS gray blocks) */
+#list{max-height:calc(100vh - 360px);min-height:180px;overflow:auto;display:grid;gap:6px;padding-top:8px}
+.row-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:0;cursor:pointer;background:var(--panel);transition:background .15s}
+.row-item:hover{background:#e9e9e9}
+.row-item.active{background:#fff;box-shadow:inset 4px 0 0 var(--red),inset 0 0 0 1px var(--rule)}
+.row-body{flex:1;min-width:0}
+.row-body b{font:700 14.5px/1.35 var(--sans);color:var(--ink)}
+.row-body .bar+.bar{margin-top:6px}.row-body .row{gap:5px}
+time,.mono{font:700 11.5px var(--mono);letter-spacing:.02em;color:var(--muted)}
+.tag{display:inline-block;font:700 10.5px var(--sans);text-transform:uppercase;letter-spacing:.06em;border-radius:0;padding:2px 7px;color:var(--muted);background:#e6e6e6}
+.s2{color:var(--ok);background:var(--ok-tint)}
+.s1,.warn{color:var(--warn-ink);background:var(--warn-tint)}
+.s0,.bad{color:var(--red);background:var(--red-tint)}
+.legend{padding:14px 14px;margin-top:10px;background:var(--panel-2);border-top:1px solid var(--line);font:12px/1.6 var(--sans);color:var(--muted)}
+
+/* Detail workbench */
+article{padding:0}
+.call{border-radius:0;padding:12px 16px;margin-top:14px;font:14px/1.6 var(--sans);border-left:3px solid var(--warn-ink)}
+.call.bad{border-left-color:var(--red)}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;margin:22px 0}
+.view{min-width:0;border-top:2px solid var(--rule);padding-top:12px}
+.view .bar{margin-bottom:10px}
+.photo{display:block;padding:0;background:#111;overflow:hidden;border:0;border-radius:0;position:relative;width:100%}
+.photo:hover{background:#111}
+.photo img{display:block;width:100%;max-height:320px;object-fit:contain;transition:transform .2s}
+.photo:hover img{transform:scale(1.015)}
+.photo time{position:absolute;bottom:0;left:0;background:rgba(13,13,13,.88);color:#fff;padding:5px 10px;border-radius:0;font-size:11px}
+.frames{margin:10px 0 8px;gap:6px}
+.frames button{padding:4px 10px;font-size:11px;border-color:var(--line-2);color:var(--ink)}
+.frames .picked{background:var(--black);color:#fff;border-color:var(--black)}
+.frames .picked .tag{background:transparent;color:#fff;padding:0 0 0 4px}
+.view>p{margin-top:10px;font:15px/1.65 var(--sans);color:var(--ink-2)}
+.quote{font:italic 15px/1.7 var(--serif);background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;border-radius:0;margin-top:12px;color:var(--ink-2)}
+.quote small{display:block;font:700 10.5px var(--sans);font-style:normal;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.quote time{font-style:normal;font-family:var(--mono);font-size:11px}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+
+/* Modal */
+dialog{border:0;border-radius:2px;max-width:min(94vw,960px);width:100%;padding:28px 32px;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog img{max-width:100%;max-height:75vh;display:block;margin-top:16px;background:#111}
+#heading{font:800 20px var(--sans);text-transform:uppercase;letter-spacing:-.01em}
+
+/* Final Report (.paper) — Science magazine article style */
+.paper{max-width:780px;margin:48px auto 72px;padding:0 28px;background:#fff;border:0;font:17px/1.85 var(--serif);color:var(--ink-2)}
+dialog .paper{margin:24px auto 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.paper>.bar{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:14px}
+.paper>.bar b{color:var(--red)}
+.paper h1{font:800 36px/1.16 var(--sans);letter-spacing:-.018em;color:var(--ink);margin-bottom:16px}
+.paper>small:first-of-type{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:14px;border-top:1px solid var(--line-2);margin-bottom:20px}
+.paper>p:first-of-type{background:var(--panel);border-left:3px solid var(--red);padding:16px 20px;font:15px/1.65 var(--sans);color:var(--ink);margin:0 0 12px}
+.paper>small:nth-of-type(2){display:block;font:italic 13px/1.6 var(--serif);color:var(--muted);margin-bottom:24px}
+.paper h2{font:800 20px/1.25 var(--sans);text-transform:uppercase;letter-spacing:.01em;color:var(--ink);margin:40px 0 14px;border-top:4px solid var(--rule);border-bottom:0;padding-top:10px}
+.paper p{white-space:pre-wrap;margin:10px 0}
+.entry{padding:18px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.entry>.row{font-family:var(--sans);margin-bottom:8px}
+.entry>p{font:16.5px/1.8 var(--serif);color:var(--ink-2)}
+.entry>p.warn{font:14px/1.6 var(--sans);padding:8px 12px;border-left:3px solid var(--warn-ink)}
+.paper details{font:13px/1.6 var(--sans);color:var(--muted);margin-top:8px}
+.paper details img{border:1px solid var(--line);margin-top:6px}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:28px}
+  aside{position:static}#list{max-height:240px}
+  main{padding:20px 18px 40px}
+  header{padding:10px 16px;gap:8px}
+  .logo{font-size:24px}.header-sub{display:none}
+  header button{font-size:11px;padding:6px 10px}
+  h1{font-size:25px}.paper h1{font-size:28px}
+  #progress{text-align:left;min-width:100%}
+  .views{grid-template-columns:1fr}
+  .paper{margin:24px auto;padding:0 18px}
+}
+@media print{
+  body{background:#fff}
+  header,.subbar,main,button,dialog{display:none!important}
+  .paper{max-width:100%;margin:0;padding:0;font-size:11.5pt;line-height:1.7}
+  .paper h1{font-size:22pt}
+  .paper h2{font-size:13pt;break-after:avoid;page-break-after:avoid}
+  .entry{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+<header><div class="logo">LabScribe</div><div class="header-sub grow">Evidence Review</div>
+<button id="restore">导入进度</button><input type="file" hidden id="file" accept=".json">
+<button id="backup">保存进度</button><button id="preview">预览报告</button><button id="final" class="primary">生成最终报告</button></header>
+<div class="subbar"><div class="subbar-in"><div>LABSCRIBE<span class="sep">›</span><b style="color:var(--ink)">交互式证据核验</b></div><div class="red">ATOMIC FACT REVIEW</div></div></div>
+<main><div class="bar hero-head"><div><div class="kicker">EXPERIMENTAL RECORD · 人工核验</div><h1 id="title"></h1><div class="muted" id="meta"></div></div><div id="progress"></div></div>
+<div class="layout"><aside><nav id="filters"></nav><div id="bulk" class="bulk"></div><div id="list"></div>
+<div class="legend">画面可信度取该项最高分<br>2 直接可见　1 部分支持　0 无法辨认<br>分数表示证据强弱，不代表正确概率。<div id="saved"></div></div>
+</aside><article id="detail"></article></div></main>
+<dialog id="modal"><div class="bar"><b id="heading"></b><button id="closeBtn">关闭</button></div><div id="body"></div></dialog>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id), E=D.events, cams=D.info.cameras;
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const time=t=>(t<0?'−':'')+String(Math.floor(Math.abs(t)/60)).padStart(2,'0')+':'+(Math.abs(t)%60).toFixed(2).padStart(5,'0');
+const relations={unseen:'均无直接证据',same:'两路表述一致',limited:'单路可见',uncertain:'需对照',conflict:'两路冲突',single:'单机位',unmatched:'另一路未匹配'};
+const statuses={ok:'已确认',hold:'保留疑点',drop:'已排除'};
+const source=D.info.simulation?'模拟双路 · 同一视频错时取帧':cams.length===2?'双机位':'单机位 · 未接入 B';
+const tag=(txt,cl='')=>'<span class="tag '+cl+'">'+esc(txt)+'</span>';
+const grade=(cam,r)=>tag(cam+' '+(!r?'无匹配':r.score==null?(Object.keys(r.frames).length?'未评分':'仅语音'):r.score+'/2'),'s'+r?.score);
+const grades=e=>cams.map(c=>grade(c,e.views[c])).join(' ');
+const warn=e=>['conflict','uncertain'].includes(e.relation)?'bad':'warn';
+let state={id:D.id,rows:E.map(e=>({text:e.text,status:'',note:''})),title:D.meta.title,author:D.meta.operator||'',purpose:'',result:''};
+let current=0,filter=0;
+const checked=new Set();
+const key='labscribe:'+D.id;
+function load(x){
+ if(x?.id!==D.id||!Array.isArray(x.rows)||x.rows.length!==E.length||['title','author','purpose','result'].some(k=>typeof x[k]!=='string')||
+ x.rows.some(r=>!r||typeof r.text!=='string'||typeof r.note!=='string'||!['','ok','drop','hold'].includes(r.status)||r.status==='ok'&&!r.text.trim()))throw Error('文件与本次记录不匹配或格式有误');
+ state=x
+}
+try{const old=localStorage.getItem(key);if(old)load(JSON.parse(old))}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='进度已保存在当前浏览器。'}catch{$('saved').textContent='请点击保存进度，下载备份。'}
+}
+const pending=()=>E.map((_,i)=>i).filter(i=>!state.rows[i].status);
+const status=i=>statuses[state.rows[i].status]||(E[i].review?'需核对':'待阅');
+function list(){
+ $('title').textContent=state.title||D.meta.title;
+ $('meta').textContent=source+(cams.length>1?'　·　匹配范围 '+D.info.tolerance+' 秒，B 时间调整 '+D.info.offset_b+' 秒':'')+'　·　'+(D.info.model||'导入观察记录')+'　·　'+D.meta.experiment_id;
+ const todo=pending();
+ $('progress').innerHTML='已核对 <b>'+(E.length-todo.length)+' / '+E.length+'</b>　剩余 '+todo.length+' 项<progress value="'+(E.length-todo.length)+'" max="'+(E.length||1)+'"></progress>';
+ $('final').disabled=!E.length;
+ const groups=[E.map((_,i)=>i),todo,todo.filter(i=>E[i].review),E.map((_,i)=>i).filter(i=>['equipment','material'].includes(E[i].kind))];
+ $('filters').innerHTML=['全部','未处理','疑点','器材与材料'].map((t,j)=>'<button class="'+(filter===j?'on':'')+'" data-filter="'+j+'">'+t+' '+groups[j].length+'</button>').join('');
+ const visible=groups[filter];
+ const allChecked=visible.length>0&&visible.every(i=>checked.has(i));
+ $('bulk').innerHTML='<label><input type="checkbox" class="chk" id="selAll"'+(allChecked?' checked':'')+(visible.length?'':' disabled')+'>全选'+(checked.size?'（已选 '+checked.size+'）':'')+'</label>'+
+ '<button class="primary" data-bulk="ok"'+(checked.size?'':' disabled')+'>一键确认</button>'+
+ '<button data-bulk="hold"'+(checked.size?'':' disabled')+'>保留疑点</button>'+
+ '<button data-bulk="drop"'+(checked.size?'':' disabled')+'>排除</button>';
+ $('list').innerHTML=visible.map(i=>{
+ const e=E[i],r=state.rows[i];
+ return '<div data-i="'+i+'" class="row-item '+(current===i?'active':'')+'"><input type="checkbox" class="chk" data-chk="'+i+'" aria-label="选择本条"'+(checked.has(i)?' checked':'')+'><div class="row-body"><div class="bar"><time>'+time(e.start_s)+'</time><div class="row">'+grades(e)+'</div></div><div class="bar"><b>'+esc(e.subject||D.labels[e.kind])+'</b>'+tag(e.relation==='conflict'&&!r.status?'冲突':status(i),r.status==='ok'?'s2':r.status==='drop'?'':e.review||r.status==='hold'?warn(e):'')+'</div></div></div>'
+ }).join('')||'<div class="call">当前分类没有记录</div>';
+ return visible
+}
+function view(e,c,selected){
+ const r=e.views[c],prefix='<section class="view"><div class="bar"><h3>'+(D.info.simulation?'采样组 ':'机位 ')+c+'</h3>'+grade(c,r)+'</div>';
+ if(!r)return prefix+'<p class="muted">此时段没有匹配到同一事实。</p></section>';
+ const keys=Object.keys(r.frames),k=selected||keys.slice().sort((a,b)=>r.frames[b].score-r.frames[a].score)[0];
+ const ref=c+':'+k,frame=D.sources[ref];
+ let photo=k?'<button class="photo" data-zoom="'+ref+'"><img alt="放大关键帧" src="'+frame.src+'"><time>'+k+'　'+time(frame.start_s)+'</time></button><div class="row frames">'+keys.map(f=>'<button data-c="'+c+'" data-frame="'+f+'" class="'+(k===f?'picked':'')+'">'+f+' '+tag(r.frames[f].score??'未评','s'+r.frames[f].score)+'</button>').join('')+'</div><small>'+esc(r.frames[k].reason)+'</small>':'<small>本项没有引用画面</small>';
+ const speech=r.evidence.map(f=>[f,D.sources[c+':'+f]]).filter(([f,s])=>s.type==='speech');
+ return prefix+photo+'<p>'+esc(r.text)+(r.kind==='measurement'?' · '+r.number+' '+esc(r.unit):'')+'</p>'+(speech.length?'<div class="quote"><small>语音转写 · 可能有误</small>'+speech.map(([f,s])=>'<div><time>'+f+' '+time(s.start_s)+'</time>　'+esc(s.text)+'</div>').join('')+'</div>':'')+'</section>'
+}
+function draw(){
+ list();
+ const i=current,e=E[i],r=state.rows[i];
+ if(!e){$('detail').textContent='未提取到可用记录。';return}
+ $('detail').innerHTML='<div class="bar"><div class="row"><time>'+e.id+'</time>'+tag(D.labels[e.kind])+tag(relations[e.relation],warn(e)==='bad'?'bad':'')+'</div><small>'+status(i)+'</small></div><h2>'+esc(e.subject||D.labels[e.kind])+'</h2>'+
+ (e.review?'<div class="call '+warn(e)+'"><b>核对重点　</b>'+esc(e.review)+'</div>':'')+
+ '<div class="views">'+cams.map(c=>view(e,c)).join('')+'</div><hr><label for="edit">写入报告的内容</label><textarea rows="2" id="edit" placeholder="请根据证据填写结论">'+esc(r.text)+'</textarea><input id="note" aria-label="核对备注" placeholder="补充依据或说明未解决的疑点（选填）" value="'+esc(r.note)+'"><div class="row"><button data-status="drop">排除本条</button><div class="grow"></div><button data-status="hold">保留疑点</button><button class="primary" data-status="ok">确认并继续</button></div>';
+ for(const [id,k] of [['edit','text'],['note','note']])$(id).oninput=()=>{r[k]=$(id).value;r.status='';save();list();$('detail').querySelector('.bar small').textContent='已修改，待核对'}
+}
+function go(i){
+ current=i;draw();
+ const active=document.querySelector('.active');
+ if(active)$('list').scrollTop=active.offsetTop-$('list').offsetTop-65;
+ if(innerWidth<821)$('detail').scrollIntoView();else window.scrollTo(0,0)
+}
+function modal(title,html){$('heading').textContent=title;$('body').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
+$('closeBtn').onclick=()=>$('modal').close();
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(el.id==='selAll'){
+  const todo=pending();
+  const groups=[E.map((_,i)=>i),todo,todo.filter(i=>E[i].review),E.map((_,i)=>i).filter(i=>['equipment','material'].includes(E[i].kind))];
+  for(const i of groups[filter])el.checked?checked.add(i):checked.delete(i);
+  list();return
+ }
+ if(el.dataset.chk!=null){
+  const i=+el.dataset.chk;
+  el.checked?checked.add(i):checked.delete(i);
+  list()
+ }
+});
+document.addEventListener('click',ev=>{
+ if(ev.target.classList.contains('chk'))return;
+ const row=ev.target.closest('.row-item');
+ if(row&&row.dataset.i!=null){go(+row.dataset.i);return}
+ const b=ev.target.closest('button');if(!b)return;
+ const a=b.dataset;
+ if(a.i!=null)go(+a.i);
+ if(a.bulk){
+  const ids=[...checked],skipped=[];
+  let done=0;
+  for(const i of ids){
+   const r=state.rows[i];
+   if(a.bulk==='ok'&&!r.text.trim()){skipped.push(E[i].id);continue}
+   r.status=a.bulk;checked.delete(i);done++
+  }
+  if(done)save();
+  draw();
+  if(skipped.length)alert('已批量'+(statuses[a.bulk]||'')+' '+done+' 条；跳过 '+skipped.length+' 条内容为空的记录（'+skipped.join('、')+'），请手动填写后再确认。');
+  return
+ }
+ if(a.filter!=null){filter=+a.filter;const ids=list();if(ids.length)go(ids[0]);else $('detail').textContent='当前分类没有记录，请选择其他分类。'}
+ if(a.frame)b.closest('section').outerHTML=view(E[current],a.c,a.frame);
+ if(a.zoom)modal(a.zoom+'　'+time(D.sources[a.zoom].start_s),'<img alt="原图" src="'+D.sources[a.zoom].src+'">');
+ if(a.status){
+ const r=state.rows[current];
+ if(a.status==='ok'&&!r.text.trim()){ $('edit').focus();alert('请填写确认后的内容，或选择保留疑点。');return }
+ r.status=a.status;save();
+ const ids=list().filter(i=>!state.rows[i].status);
+ if(!ids.length)filter=0;
+ go(ids.find(i=>i>current)??ids[0]??pending()[0]??current)
+ }
+});
+function download(name,body,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+$('backup').onclick=()=>download('review-progress.json',JSON.stringify(state,null,2),'application/json');
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async ev=>{
+ try{const f=ev.target.files[0];if(!f)return;const x=JSON.parse(await f.text());if(confirm('用备份替换当前进度？')){load(x);save();filter=0;go(pending()[0]??0)}}
+ catch(err){alert(err.message)}finally{ev.target.value=''}
+};
+function paper(final){
+ const rows=state.rows.map((r,i)=>({...r,e:E[i]}));
+ const section=(title,items,empty)=>'<h2>'+title+'</h2>'+(items.map(({e,text,note,status:s})=>
+ '<div class="entry"><div class="row"><time>'+e.id+'　'+time(e.start_s)+'</time>'+tag(D.labels[e.kind])+grades(e)+tag(relations[e.relation])+tag(statuses[s]||'未处理',s==='ok'?'s2':'warn')+'</div><p>'+esc(s==='hold'?((e.subject||'未确认')+(text?' · 待核实内容　'+text:'')):(text||e.subject))+'</p>'+
+ (s!=='ok'&&e.review?'<p class="warn">'+esc(e.review)+'</p>':'')+(note?'<p>核对备注　'+esc(note)+'</p>':'')+
+ '<details><summary>原始证据　'+esc(e.evidence.join(' · '))+'</summary>'+Object.entries(e.views).map(([c,r])=>'<p>'+c+'　'+esc(r.text)+(r.kind==='measurement'?' '+r.number+' '+esc(r.unit):'')+'</p>'+r.evidence.map(k=>{
+ const v=D.sources[c+':'+k],f=r.frames[k];
+ return '<div>'+c+' '+k+'　'+time(v.start_s)+'　'+(f?tag(f.score??'未评','s'+f.score)+' '+esc(f.reason)+'<br><img loading="lazy" style="max-width:100%;width:360px" src="'+v.src+'">':esc(v.text))+'</div>'
+ }).join('')).join('')+'</details></div>').join('')||'<small>'+empty+'</small>');
+ const confirmed=rows.filter(r=>r.status==='ok');
+ const unreviewed=rows.filter(r=>!r.status);
+ return '<div class="paper"><div class="bar"><b>LABSCRIBE　/　'+(final?(unreviewed.length?'部分核对版':'核对版'):'草稿')+'</b>'+tag(source)+'</div><h1>'+esc(state.title||D.meta.title)+'</h1><small>'+esc(D.meta.experiment_id)+'　'+esc(state.author)+'　'+new Date().toLocaleDateString('zh-CN')+'</small><p>共 '+rows.length+' 条，已确认 '+confirmed.length+' 条，保留疑点 '+rows.filter(r=>r.status==='hold').length+' 条，排除 '+rows.filter(r=>r.status==='drop').length+' 条'+(unreviewed.length?'，未核对 '+unreviewed.length+' 条':'')+'。</p><small>画面证据按机位分别计分。2 直接可见，1 部分支持，0 无法辨认。分数针对原始判断，人工修改后不重新计分。</small>'+
+ (state.purpose?'<h2>实验目的</h2><p>'+esc(state.purpose)+'</p>':'')+
+ section('器材与材料',confirmed.filter(r=>['equipment','material'].includes(r.e.kind)),'没有单独确认的器材或材料。')+
+ section('实验过程与观察',confirmed.filter(r=>['operation','phenomenon'].includes(r.e.kind)),'暂无已确认的操作或现象。')+
+ section('数据与读数',confirmed.filter(r=>r.e.kind==='measurement'),'没有已确认的定量读数。')+
+ (state.result?'<h2>实验结论与说明（人工填写）</h2><p>'+esc(state.result)+'</p>':'')+
+ section('保留疑点',rows.filter(r=>r.status==='hold'),'无')+
+ (unreviewed.length?section('待核对记录（未人工确认）',unreviewed,'无'):'')+'</div>'
+}
+function buildFinalDoc(){
+ const dlScript='<scr'+'ipt>function dl(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!doctype html>"+document.documentElement.outerHTML],{type:"text/html;charset=utf-8"}));a.download="final_report.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)}</scr'+'ipt>';
+ return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(state.title||D.meta.title)+'</title><style>'+document.querySelector('style').textContent+'</style><body><header><div class="logo">LabScribe</div><div class="header-sub grow">Final Report</div><button onclick="location.protocol.startsWith(\'http\')?location.href=\'review.html\':history.back()">返回核验页</button><button onclick="dl()">下载 HTML</button><button class="primary" onclick="window.print()">打印 / 存为 PDF</button></header>'+paper(true)+dlScript+'</body></html>';
+}
+async function generateAndOpenFinal(){
+ if(!E.length)return;
+ save();
+ const doc=buildFinalDoc();
+ const btn=$('final');
+ const m=location.pathname.match(/^\/sessions\/([^/]+)\/files\//);
+ if(m&&location.protocol.startsWith('http')){
+  btn.disabled=true;const old=btn.textContent;btn.textContent='正在生成…';
+  try{
+   const resp=await fetch('/api/sessions/'+m[1]+'/final-report',{method:'POST',headers:{'Content-Type':'text/html;charset=utf-8'},body:doc});
+   if(!resp.ok)throw new Error('HTTP '+resp.status);
+   location.href='/sessions/'+m[1]+'/files/final_report.html';
+   return;
+  }catch(err){
+   btn.disabled=false;btn.textContent=old;
+   alert('保存最终报告到控制台失败（'+err.message+'），将打开预览以便手动下载。');
+   preview(true);
+   return;
+  }
+ }
+ // Offline file:// mode: jump directly to generated report view
+ const url=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'}));
+ location.href=url;
+}
+function preview(final){
+ if(final&&!E.length)return;
+ const left=pending().length;
+ modal(final?'生成最终报告':'预览报告',(final&&left?'<div class="call warn"><b>提示　</b>当前仍有 '+left+' 条记录未人工核对。导出时将单独归入“待核对记录（未人工确认）”，不会冒充已确认。</div>':'')+'<div id="fields">'+[['title','报告标题'],['author','核对人'],['purpose','实验目的（选填）'],['result','结论与说明（选填）']].map(([k,t])=>'<label>'+t+'<textarea rows="'+(k==='result'?3:1)+'" data-key="'+k+'">'+esc(state[k])+'</textarea></label>').join('')+'</div><div class="row"><small class="grow" id="export-msg">保留的疑点与未核对记录单独列出，排除项不写入报告。</small><button class="primary" id="export">'+(final?'下载最终报告 HTML':'生成并查看最终报告')+'</button></div><div id="paper">'+paper(final)+'</div>');
+ $('fields').oninput=ev=>{state[ev.target.dataset.key]=ev.target.value;save();list();$('paper').innerHTML=paper(final)};
+ $('export').onclick=final?()=>download('final_report.html',buildFinalDoc(),'text/html;charset=utf-8'):()=>generateAndOpenFinal();
+}
+$('preview').onclick=()=>preview(false);$('final').onclick=()=>generateAndOpenFinal();
+current=pending()[0]??0;draw();if(current)go(current);
+</script></html>

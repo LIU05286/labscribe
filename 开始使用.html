@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>LabScribe · C 交接</title><style>*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#2b2b2b;font:16.5px/1.85 Georgia,"Times New Roman","Noto Serif SC","PingFang SC",serif}
+nav{position:sticky;top:0;background:#0d0d0d;padding:14px max(32px,calc((100vw - 860px)/2));display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+nav::before{content:"LabScribe";font-family:"Times New Roman",Didot,Georgia,serif;font-size:26px;color:#fff;margin-right:auto;letter-spacing:-.02em}
+nav a{background:transparent;color:#fff;border:1px solid #444;border-radius:999px;padding:7px 16px;text-decoration:none;font:700 11.5px "Segoe UI","PingFang SC",sans-serif;text-transform:uppercase;letter-spacing:.07em}
+nav a:first-child{background:#cc2027;border-color:#cc2027}
+nav a:hover{background:#242424}
+nav a:first-child:hover{background:#a8161c}
+section{max-width:860px;margin:40px auto 56px;padding:0 32px;white-space:pre-line;overflow-wrap:anywhere}
+a{color:#cc2027}
+h1,h2{font-family:"Segoe UI","PingFang SC",sans-serif;color:#121212;margin:28px 0 10px;line-height:1.2}
+h1{font-size:32px;font-weight:800;border-top:4px solid #121212;padding-top:12px}
+h2{font-size:19px;font-weight:800;text-transform:uppercase;border-top:2px solid #121212;padding-top:8px}
+pre,table{white-space:pre;background:#f2f2f2;padding:16px;overflow:auto;font:13px/1.7 Consolas,monospace;display:block;border-left:3px solid #cc2027}
+table{display:table;width:100%;border-collapse:collapse;background:#fff;border-left:0;font-family:"Segoe UI","PingFang SC",sans-serif;font-size:14px}
+td{padding:8px 12px;border-bottom:1px solid #e2e2e2}
+tr:first-child{font-weight:700;background:#f8f8f8;border-top:2px solid #121212;border-bottom:1px solid #121212}
+@media print{nav{display:none}section{margin:0;padding:0}#report{break-before:page}}</style><nav><a href="deliverables/C部分_报告核对/draft_report.html">单机位草稿</a><a href="deliverables/C部分_报告核对/模拟双路/draft_report.html">模拟双路</a><a href="#report">阶段报告</a><a href="Videos2026-11-23_145600_469.mp4">原始视频</a></nav><section><h1>LabScribe 成员 C 交接手册</h1>
+
+2026 年 12 月 18 日快照。负责把已对齐的图文证据整理成可人工核对的实验报告。包内还附了从视频准备数据的工具。先解压整个 ZIP，保留目录名。
+
+<h2>三分钟上手</h2>
+
+1. 双击根目录的 <a href="开始使用.html">开始使用.html</a>。无需联网或安装依赖。在浏览器打开单机位草稿，查看 17 条记录中的 10 条重点疑点。
+2. 打开模拟双路，定位 01:22.50。对比工具位置、工具名称和白色材料三条记录。点帧号切换图片，点大图放大。0 表示无法辨认，1 表示部分支持，2 表示直接可见。未评分和无匹配不算零分。
+3. 编辑文字，选择确认、保留疑点或排除。全部处理后点生成最终报告，补充实验目的、核对人和结论，下载 HTML。打开下载文件可打印为 PDF。当前草稿未经实验者签认。
+4. 暂停时下载进度 JSON。恢复时从同一版草稿导入。浏览器存储可能因文件位置或隐私设置而失效。保留原始草稿和进度，不要把网页修改当作已回写 lab_note.json。
+
+<h2>工作流程与代码图</h2>
+
+文件位于 labscribe-main/host。每个机位使用自己的运行目录。团队已提供 timeline.json 和图片时，可跳过第一步。
+
+<pre>视频 A / B     process_video.py    选帧、提取音频、调用可选转写
+    │
+    ├─ A 时间轴和图片 ─┐
+    └─ B 时间轴和图片 ─┤  B 可省略，共用录音只转写一次
+                     ▼
+            lab_note.py            校验路径、索引和图文对齐
+                     │
+  protocol.py ──────► observation_extractor.py   按机位分批提取事实
+  可选参考文本         │                          或导入 observations.json
+                     ▼
+               confidence.py       每张引用图片按事实评分，按机位取最高值
+                     ▼
+            evidence_fusion.py     时间、对象和属性匹配，保留冲突与缺失
+                     ▼
+               lab_note.py         保存 lab_note.json 和 review.json
+                     ▼
+              review_html.py       内嵌图片、口述与评分
+                     ▼
+                review.html        人工复核、保存进度、导出报告
+</pre>
+
+report_video.py 负责调度全部报告步骤。markdown_report.py 保留旧版单机位 Markdown 输出。src/labscribe/audio/align.py 负责时间匹配，src/labscribe/models.py 定义输入，src/labscribe/report/providers.py 封装模型请求。evaluation/compare_video_frames.py 用于抽帧评测。tests/test_multiview.py 覆盖冲突、错时与模拟模型请求。
+
+<h2>无模型复跑</h2>
+
+在解压后的根目录打开终端。使用 Python 3.11 或更新版，无需 pip 安装。Windows 可将 python3 换为 py -3.11。
+
+<pre>python3 -B replay.py
+</pre>
+
+先跑 35 个单元测试，再从既有图片、转写和标注生成两份独立网页。脚本对比实际记录、核对清单与元数据，成功显示 PASS。打开新生成的 replay-随机编号/single 和 dual 下的 draft_report.html。脚本不重新识别图片或语音。
+
+<h2>接手新实验</h2>
+
+- 每路提供 timeline.json 和可读取的相对路径图片。格式见 <a href="deliverables/C部分_1123视频实跑_76帧/timeline.json">示例</a>。meta 包含 experiment_id 和 title。frames 包含 timestamp_s 和 path。utterances 包含 start_s、end_s 和 text。时间统一按秒记录。各路编号独立，例如 A:F001、B:F001。
+- 可直接从原片重抽帧，需 FFmpeg 和 FFprobe。按 <a href="deliverables/C部分_1123视频实跑_76帧/README.md">76 帧复跑说明</a> 操作。该命令复现历史 10 条记录。新视频不得复用样例标注、转写或固定补帧时间。重新做 ASR 需自行安装对应平台的 whisper.cpp 和权重。
+- 在 labscribe-main 目录执行以下 macOS 或 Linux 示例。先启动能读图的 OpenAI 兼容服务，替换模型 ID 和地址。仅发送至团队允许的端点。要鉴权时设置环境变量 LABSCRIBE_API_KEY。不要提交密钥。
+<pre>PYTHONPATH=src python3 -m host.report_video artifacts/cam-a \
+  --camera-b artifacts/cam-b --offset-b 0 --tolerance 2 \
+  --base-url http://127.0.0.1:8000/v1 --model YOUR_VISION_MODEL \
+  --batch-size 6 --output artifacts/review
+</pre>
+- B 时间加 offset-b 后对应 A 时间。A 第 10 秒和 B 第 8 秒为同一动作时填 2。单机位删去第二行。输入目录会更新索引和转写文件，请使用工作副本。输出目录使用新名称。
+- 新版输出以 lab_note.json 的 events 为准。views 保存各机位 text、frames、score 和 evidence。sources.json 保存证据路径，交接样例中的 root 相对该 JSON 所在目录。review.json 只列重点疑点，网页要求逐条处理。旧 contracts/report.schema.json 不用于新版网页。
+- 报错时先检查 Python 版本、图片路径及时间单位。模型不返回合法 JSON 时检查服务是否支持多图，并尝试降低 batch-size。未匹配较多时先检查时差，避免直接放宽范围误合并。
+
+更多说明见 <a href="host/README.md">运行参数</a>、<a href="交接报告.md">交接报告</a>、<a href="deliverables/C部分_进度.md">历史进度</a>。历史方案仅作设计参考。此包只含成员 C 及依赖代码，不含完整仓库、部署服务、权重和密钥。原视频、语音、转写和嵌入截图的 HTML 仅供团队内部使用。
+</section><section id="report"><h1>多模态实验助手 · 成员 C 阶段报告</h1>
+
+2026 年 12 月 18 日
+
+目前可以从已有的图文标注生成可追溯的实验报告草稿，支持分机位对照、逐项人工修订、保留疑点和导出。模型调用代码已完成，拟部署的本地视觉模型尚未实测。当前演示不能证明无人干预的识别准确率。
+
+<h2>小样本测试</h2>
+
+原视频 Videos2026-11-23_145600_469.mp4 时长 154.61 秒。每秒扫描 4 帧，共 618 张候选画面，24 段语音。选帧综合画面变化、清晰度和时间覆盖。人工标出 8 个短动作时间窗口。
+
+<table><tr><td> 配置 </td><td> 时间窗口命中 </td><td> 说明 </td></tr><tr><td> 原选择器 32 帧 </td><td> 1/8 </td><td> 初版，9 条观察 </td></tr><tr><td> 均匀 48 帧 </td><td> 6/8 </td><td> 对照组 </td></tr><tr><td> 原选择器 75 帧 </td><td> 7/8 </td><td> 自动 </td></tr><tr><td> 75 帧加 82.50 秒补帧 </td><td> 8/8 </td><td> 已知漏帧后补选，历史草稿 10 条 </td></tr><tr><td> 原选择器 115 帧 </td><td> 8/8 </td><td> 本片自动覆盖全部窗口 </td></tr></table>
+命中仅说明窗口内至少有一张图。不能据此推断动作识别正确，也不能把本片的 76 帧当作通用最优值。详见 <a href="deliverables/C部分_抽帧对照/original-selector-sweep.md">扫参结果</a> 和 <a href="deliverables/C部分_抽帧对照/README.md">小测试数据</a>。
+
+两次模拟采用不同方法。早期从一条视频错时抽取两组各 16 帧，种子 42 合计命中 4/8。新版将 76 帧按奇偶分组，每组 38 帧。两组共享预先整理的 17 条候选事实，3 秒容差内配成 15 对，另有 4 条未配对，合计 19 条，其中 13 条重点核对。真实双机位需要独立采集和提取。
+
+<h2>报告示例与判断边界</h2>
+
+本次素材主要呈现装置准备、调整及拆卸。82.50 秒的补帧能支持尖端工具靠近管口，工具是否为镊子、白色材料是否为棉花仍应核对。气泡和气密性判断来自口述。没有经核实的定量读数。现有资料不足以确认实际产气和验证结果。
+
+新版单机位把动作、器材和材料分开，形成 17 条记录，70 次证据引用，10 条重点疑点。历史 10 条版本保留供比较。每机位的等级取该事实最高图片支持度，语音不加分。等级未经概率校准。冲突时保留双路原文，需人工填写或存疑。
+
+<h2>下一轮验收</h2>
+
+1. 采集团队真实同步双机位，记录公共时刻和时钟偏差。共用麦克风只保留一份转写。
+2. 用本地视觉模型跑有图和无图对照，检查口述未提到的器材、读数、单位以及引用帧。保存模型版本、耗时和失败记录。
+3. 由实验者提供独立标准答案。用另一批视频比较单路和双路的动作召回、误配、器材识别、冲突及人工核对耗时。校准评分前继续使用证据等级。
+4. 当前只接收可选纯文本参考。PDF、仪器数据和模板解析待开发。规程描述预期操作，不得自动填入本次真实记录。
+</section></html>

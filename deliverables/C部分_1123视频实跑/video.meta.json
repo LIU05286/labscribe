@@ -1,0 +1,11 @@
+{
+  "source": "Videos2026-11-23_145600_469.mp4",
+  "duration_s": 154.607143,
+  "sample_fps": 4,
+  "candidate_frames": 618,
+  "selected_frames": 32,
+  "audio_track": true,
+  "speech_segments": 24,
+  "whisper_model": "ggml-small-q5_1.bin",
+  "transcription_status": "transcribed"
+}

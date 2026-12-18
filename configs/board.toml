@@ -1,0 +1,65 @@
+# RDK S100 板端实机配置：双机位（测试用）
+#   cam1 = RealSense 435i（USB3 5000M）彩色流 /dev/video4
+#   cam2 = RealSense 455（USB2 480M）彩色流 /dev/video10
+# 注意：这两个机位现在只用于链路联调，摆放角度不是最终的俯拍/侧拍方案，
+#      正式装配后再按实际视角重命名（如 top / side）并重标 ROI。
+# 链路测试阶段：没有真实实验器材，用"手在镜头前挥动"制造动作事件。
+
+[experiment]
+title = "链路联调：双机位测试 + 画面变化触发升频抽帧"
+operator = "sunrise"
+
+[capture]
+# 单机位字段保留作兜底；一旦配置了 [[capture.cameras]]，以多机位为准
+camera_index = 4
+width = 1280
+height = 720
+fps = 15
+warmup_frames = 30
+drain_reads = 3
+baseline_interval_s = 3.0
+burst_interval_s = 0.25
+motion_threshold = 0.04
+blur_threshold = 20.0
+motion_pixel_delta = 18
+motion_hold_s = 0.8
+interrupt_on_motion = true
+
+# --- 机位 1（测试位，视角待定）---
+[[capture.cameras]]
+name = "cam1"
+index = 4          # 兜底；正常按 match 解析
+match = "4-2"     # USB 路径（scripts/find_cameras.py 可查）
+width = 1280
+height = 720
+fps = 15
+
+[[capture.cameras.roi]]
+name = "zone1"
+x = 440
+y = 200
+width = 400
+height = 360
+
+# --- 机位 2（测试位，视角待定）---
+[[capture.cameras]]
+name = "cam2"
+index = 10         # 兜底；正常按 match 解析
+match = "1-2"
+width = 1280
+height = 720
+fps = 15
+
+[[capture.cameras.roi]]
+name = "zone2"
+x = 760
+y = 160
+width = 420
+height = 420
+
+[report]
+provider = "deepseek"
+model = "deepseek-flash"
+base_url = "https://api.deepseek.com"
+asr_provider = "whisper"
+prompt_version = "v1"

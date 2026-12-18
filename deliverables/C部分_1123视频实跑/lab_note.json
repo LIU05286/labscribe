@@ -1,0 +1,147 @@
+{
+  "experiment": {
+    "experiment_id": "Videos2026-11-23_145600_469",
+    "title": "实验装置操作记录",
+    "started_at": "",
+    "operator": ""
+  },
+  "events": [
+    {
+      "kind": "operation",
+      "text": "操作人员在实验台前取用玻璃管状器材和烧杯，随后手持带导管的组件",
+      "evidence": [
+        "F003",
+        "F004",
+        "F005",
+        "U001",
+        "U002"
+      ],
+      "review": "",
+      "id": "E001",
+      "review_status": "pending",
+      "start_s": 0.0
+    },
+    {
+      "kind": "phenomenon",
+      "text": "口述提到观察到气泡，并据此判断气密性良好。相邻画面能看到手持组件和烧杯，气泡及判断结果由口述提供",
+      "evidence": [
+        "U003",
+        "U004",
+        "F005",
+        "F006"
+      ],
+      "review": "回看 00:15–00:31 的原视频，确认气泡出现的时刻和位置。",
+      "id": "E002",
+      "review_status": "pending",
+      "start_s": 15.5
+    },
+    {
+      "kind": "operation",
+      "text": "操作人员拿起小瓶和勺状器材，在试管旁操作。口述把这段描述为装入试剂",
+      "evidence": [
+        "F009",
+        "F010",
+        "F011",
+        "U005",
+        "U006"
+      ],
+      "review": "瓶签和装入量从当前关键帧无法可靠识别。试剂名称和用量需根据原视频或实验记录确认。",
+      "id": "E003",
+      "review_status": "pending",
+      "start_s": 31.6
+    },
+    {
+      "kind": "operation",
+      "text": "装入阶段之后，口述提到擦拭用过的器材并盖好瓶塞，后续画面可见操作人员把器材移回台面后方",
+      "evidence": [
+        "U007",
+        "U008",
+        "U009",
+        "F014",
+        "F015"
+      ],
+      "review": "",
+      "id": "E004",
+      "review_status": "pending",
+      "start_s": 55.8
+    },
+    {
+      "kind": "operation",
+      "text": "操作人员在支架附近摆放器材，手持玻璃管状组件和白色材料，随后在夹具处调整装置。口述将白色材料称为棉花",
+      "evidence": [
+        "F016",
+        "F018",
+        "F019",
+        "F021",
+        "U010",
+        "U011",
+        "U015"
+      ],
+      "review": "核对转写中的器材名称和棉花相关表述。",
+      "id": "E005",
+      "review_status": "pending",
+      "start_s": 69.3
+    },
+    {
+      "kind": "operation",
+      "text": "装置在支架上就位，随后画面显示软管连到台面右侧容器附近。口述提到把导管放入集气瓶并盖好",
+      "evidence": [
+        "F022",
+        "F023",
+        "F024",
+        "U016",
+        "U017"
+      ],
+      "review": "",
+      "id": "E006",
+      "review_status": "pending",
+      "start_s": 104.5
+    },
+    {
+      "kind": "phenomenon",
+      "text": "口述在装置就位后宣布该阶段完成，接着转入拆卸。提取的证据支持装置准备和拆卸，实际加热、产气及验证结果待确认",
+      "evidence": [
+        "F024",
+        "F025",
+        "F026",
+        "U018",
+        "U019"
+      ],
+      "review": "确认这段视频的实验目标及完成范围，避免把装置准备写成已经制得或验证气体。",
+      "id": "E007",
+      "review_status": "pending",
+      "start_s": 114.75
+    },
+    {
+      "kind": "operation",
+      "text": "操作人员从台面右侧容器和夹具处开始拆卸，随后口述提到取出棉花和回收剩余材料",
+      "evidence": [
+        "F025",
+        "F026",
+        "F027",
+        "F029",
+        "U020",
+        "U021",
+        "U022"
+      ],
+      "review": "回听剩余材料名称及去向。原始转写中的名称存在明显识别疑点。",
+      "id": "E008",
+      "review_status": "pending",
+      "start_s": 120.0
+    },
+    {
+      "kind": "operation",
+      "text": "片尾口述提到放回试管并擦拭桌面，结尾画面展示实验台",
+      "evidence": [
+        "U023",
+        "U024",
+        "F030",
+        "F032"
+      ],
+      "review": "",
+      "id": "E009",
+      "review_status": "pending",
+      "start_s": 142.3
+    }
+  ]
+}

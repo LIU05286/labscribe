@@ -81,6 +81,7 @@ class ExperimentMeta:
 class FrameRecord:
     timestamp_s: float
     path: str
+    camera: str = "main"
     sharpness: float = 0.0
     motion: float = 0.0
     critical: bool = False
@@ -92,7 +93,16 @@ class FrameRecord:
         data = _mapping(payload, "frame")
         _reject_unknown(
             data,
-            {"timestamp_s", "path", "sharpness", "motion", "critical", "rois", "capture_reason"},
+            {
+                "timestamp_s",
+                "path",
+                "camera",
+                "sharpness",
+                "motion",
+                "critical",
+                "rois",
+                "capture_reason",
+            },
             "frame",
         )
         timestamp_s = _number(data.get("timestamp_s"), "frame.timestamp_s")
@@ -107,6 +117,7 @@ class FrameRecord:
         return cls(
             timestamp_s=timestamp_s,
             path=path,
+            camera=_string(data.get("camera"), "frame.camera", default="main"),
             sharpness=_number(data.get("sharpness"), "frame.sharpness", default=0.0),
             motion=_number(data.get("motion"), "frame.motion", default=0.0),
             critical=_boolean(data.get("critical"), "frame.critical"),
@@ -120,6 +131,7 @@ class FrameRecord:
         return {
             "timestamp_s": self.timestamp_s,
             "path": self.path,
+            "camera": self.camera,
             "sharpness": self.sharpness,
             "motion": self.motion,
             "critical": self.critical,

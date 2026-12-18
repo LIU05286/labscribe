@@ -1,0 +1,306 @@
+{
+  "observations": [
+    {
+      "kind": "operation",
+      "text": "操作人员手持管状器材，随后拿起带软管的组件。",
+      "evidence": [
+        "F005"
+      ],
+      "review": "",
+      "subject": "取用管状器材",
+      "value": "操作人员手持管状器材，随后拿起带软管的组件。",
+      "frames": {
+        "F005": {
+          "support": "direct",
+          "reason": "左手持组件，软管延伸至台面"
+        }
+      }
+    },
+    {
+      "kind": "equipment",
+      "text": "右侧透明容器疑似烧杯。",
+      "evidence": [
+        "F005"
+      ],
+      "review": "口述提到大烧杯。请核对器材名称和规格，勿从外观推算容量。",
+      "subject": "透明容器的名称",
+      "value": "右侧透明容器疑似烧杯。",
+      "frames": {
+        "F005": {
+          "support": "partial",
+          "reason": "可见开口和杯身，刻度不清"
+        }
+      }
+    },
+    {
+      "kind": "phenomenon",
+      "text": "操作人员口述有气泡冒出，并据此判断气密性良好。",
+      "evidence": [
+        "F006",
+        "F007"
+      ],
+      "review": "请回看液面，区分口述判断与画面可确认的现象。",
+      "subject": "气泡与气密性判断",
+      "value": "操作人员口述有气泡冒出，并据此判断气密性良好。",
+      "frames": {
+        "F006": {
+          "support": "none",
+          "reason": "能看到容器，无法分辨气泡"
+        },
+        "F007": {
+          "support": "none",
+          "reason": "手靠近杯口，气泡无法辨认"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "text": "手在小瓶口附近操作，随后可见勺状器材。",
+      "evidence": [
+        "F009",
+        "F011"
+      ],
+      "review": "",
+      "subject": "小瓶附近的操作",
+      "value": "手在小瓶口附近操作，随后可见勺状器材。",
+      "frames": {
+        "F009": {
+          "support": "direct",
+          "reason": "右手位于瓶口"
+        },
+        "F011": {
+          "support": "partial",
+          "reason": "器材已与瓶口分开"
+        }
+      }
+    },
+    {
+      "kind": "material",
+      "text": "画面未能确认瓶内物质和实际用量。",
+      "evidence": [
+        "F010"
+      ],
+      "review": "请对照原始记录确认物质名称、用量及单位。",
+      "subject": "瓶内物质与用量",
+      "value": "画面未能确认瓶内物质和实际用量。",
+      "frames": {
+        "F010": {
+          "support": "none",
+          "reason": "没有可辨别的标签或读数"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "text": "双手用纸状材料擦拭小器材。",
+      "evidence": [
+        "F015"
+      ],
+      "review": "",
+      "subject": "擦拭小器材",
+      "value": "双手用纸状材料擦拭小器材。",
+      "frames": {
+        "F015": {
+          "support": "direct",
+          "reason": "双手持纸状材料包住器材"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "text": "操作人员将小瓶移回台面后方。",
+      "evidence": [
+        "F017"
+      ],
+      "review": "盖塞和擦拭材料的去向仅见于口述，请核实。",
+      "subject": "放回小瓶",
+      "value": "操作人员将小瓶移回台面后方。",
+      "frames": {
+        "F017": {
+          "support": "direct",
+          "reason": "小瓶被移到后方容器旁"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "text": "操作人员将支架移到台面中间。",
+      "evidence": [
+        "F018"
+      ],
+      "review": "",
+      "subject": "调整支架位置",
+      "value": "操作人员将支架移到台面中间。",
+      "frames": {
+        "F018": {
+          "support": "direct",
+          "reason": "左手握住移动中的底座"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "text": "尖端工具靠近管口处的白色材料。",
+      "evidence": [
+        "F021"
+      ],
+      "review": "",
+      "subject": "工具靠近管口",
+      "value": "尖端工具靠近管口处的白色材料。",
+      "frames": {
+        "F021": {
+          "support": "partial",
+          "reason": "右手靠近管口，尖端受遮挡"
+        }
+      }
+    },
+    {
+      "kind": "equipment",
+      "text": "操作人员提到镊子，画面中工具的外形与之相似。",
+      "evidence": [
+        "F021"
+      ],
+      "review": "请确认是镊子还是其他夹持工具。",
+      "subject": "尖端工具的名称",
+      "value": "操作人员提到镊子，画面中工具的外形与之相似。",
+      "frames": {
+        "F021": {
+          "support": "none",
+          "reason": "手指遮挡工具"
+        }
+      }
+    },
+    {
+      "kind": "material",
+      "text": "操作人员将管口处的白色材料称为棉花。",
+      "evidence": [
+        "F021"
+      ],
+      "review": "请核对材料名称，颜色不足以确认材质。",
+      "subject": "白色材料的身份",
+      "value": "操作人员将管口处的白色材料称为棉花。",
+      "frames": {
+        "F021": {
+          "support": "partial",
+          "reason": "可见白色部分，没有标签"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "text": "操作人员在支架的夹具处调整装置。",
+      "evidence": [
+        "F024",
+        "F025"
+      ],
+      "review": "",
+      "subject": "调整夹具",
+      "value": "操作人员在支架的夹具处调整装置。",
+      "frames": {
+        "F024": {
+          "support": "direct",
+          "reason": "双手在夹具处操作"
+        },
+        "F025": {
+          "support": "direct",
+          "reason": "右手握住夹具"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "text": "软管延伸至台面右侧容器附近。",
+      "evidence": [
+        "F028"
+      ],
+      "review": "请核对管端是否已放入容器及瓶盖状态。",
+      "subject": "软管与右侧容器",
+      "value": "软管延伸至台面右侧容器附近。",
+      "frames": {
+        "F028": {
+          "support": "direct",
+          "reason": "手持软管靠近右侧容器"
+        }
+      }
+    },
+    {
+      "kind": "phenomenon",
+      "text": "口述宣布当前阶段完成，随后开始拆卸。",
+      "evidence": [
+        "F029",
+        "F030"
+      ],
+      "review": "现有证据不足以确认是否实际加热、产气或验证气体。请核对本次实验目标。",
+      "subject": "本次实验的完成范围",
+      "value": "口述宣布当前阶段完成，随后开始拆卸。",
+      "frames": {
+        "F029": {
+          "support": "none",
+          "reason": "前景被手臂遮挡"
+        },
+        "F030": {
+          "support": "partial",
+          "reason": "可见装置，无法确认实验结果"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "text": "操作人员在夹具处拆卸装置。",
+      "evidence": [
+        "F031"
+      ],
+      "review": "",
+      "subject": "拆卸支架上的组件",
+      "value": "操作人员在夹具处拆卸装置。",
+      "frames": {
+        "F031": {
+          "support": "direct",
+          "reason": "双手位于支架夹具处"
+        }
+      }
+    },
+    {
+      "kind": "material",
+      "text": "口述提到取出材料并回收剩余物。",
+      "evidence": [
+        "F033",
+        "F035"
+      ],
+      "review": "转写中的材料名称存在疑点，请回听核对。",
+      "subject": "剩余材料的去向",
+      "value": "口述提到取出材料并回收剩余物。",
+      "frames": {
+        "F033": {
+          "support": "partial",
+          "reason": "可见白色材料，具体身份不明"
+        },
+        "F035": {
+          "support": "none",
+          "reason": "不能判断容器内容物"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "text": "口述提到放回试管并擦拭桌面，片尾展示实验台。",
+      "evidence": [
+        "F036",
+        "F038"
+      ],
+      "review": "请核对是否完成了口述的整理动作。",
+      "subject": "实验台整理",
+      "value": "口述提到放回试管并擦拭桌面，片尾展示实验台。",
+      "frames": {
+        "F036": {
+          "support": "partial",
+          "reason": "手持容器，未见完整擦拭动作"
+        },
+        "F038": {
+          "support": "partial",
+          "reason": "可见整理后的台面"
+        }
+      }
+    }
+  ]
+}

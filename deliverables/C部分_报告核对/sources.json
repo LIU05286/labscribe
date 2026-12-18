@@ -1,0 +1,607 @@
+{
+  "A": {
+    "root": "../C部分_1123视频实跑_76帧",
+    "index": {
+      "F001": {
+        "type": "image",
+        "start_s": 0.0,
+        "path": "frames/F001.jpg",
+        "parent": null
+      },
+      "F002": {
+        "type": "image",
+        "start_s": 0.5,
+        "path": "frames/F002.jpg",
+        "parent": null
+      },
+      "F003": {
+        "type": "image",
+        "start_s": 3.5,
+        "path": "frames/F003.jpg",
+        "parent": null
+      },
+      "F004": {
+        "type": "image",
+        "start_s": 6.0,
+        "path": "frames/F004.jpg",
+        "parent": null
+      },
+      "F005": {
+        "type": "image",
+        "start_s": 7.25,
+        "path": "frames/F005.jpg",
+        "parent": null
+      },
+      "F006": {
+        "type": "image",
+        "start_s": 8.75,
+        "path": "frames/F006.jpg",
+        "parent": null
+      },
+      "F007": {
+        "type": "image",
+        "start_s": 12.5,
+        "path": "frames/F007.jpg",
+        "parent": null
+      },
+      "F008": {
+        "type": "image",
+        "start_s": 13.5,
+        "path": "frames/F008.jpg",
+        "parent": null
+      },
+      "F009": {
+        "type": "image",
+        "start_s": 15.0,
+        "path": "frames/F009.jpg",
+        "parent": null
+      },
+      "F010": {
+        "type": "image",
+        "start_s": 17.0,
+        "path": "frames/F010.jpg",
+        "parent": null
+      },
+      "F011": {
+        "type": "image",
+        "start_s": 20.0,
+        "path": "frames/F011.jpg",
+        "parent": null
+      },
+      "F012": {
+        "type": "image",
+        "start_s": 21.5,
+        "path": "frames/F012.jpg",
+        "parent": null
+      },
+      "F013": {
+        "type": "image",
+        "start_s": 24.25,
+        "path": "frames/F013.jpg",
+        "parent": null
+      },
+      "F014": {
+        "type": "image",
+        "start_s": 26.5,
+        "path": "frames/F014.jpg",
+        "parent": null
+      },
+      "F015": {
+        "type": "image",
+        "start_s": 28.25,
+        "path": "frames/F015.jpg",
+        "parent": null
+      },
+      "F016": {
+        "type": "image",
+        "start_s": 31.0,
+        "path": "frames/F016.jpg",
+        "parent": null
+      },
+      "F017": {
+        "type": "image",
+        "start_s": 31.75,
+        "path": "frames/F017.jpg",
+        "parent": null
+      },
+      "F018": {
+        "type": "image",
+        "start_s": 34.0,
+        "path": "frames/F018.jpg",
+        "parent": null
+      },
+      "F019": {
+        "type": "image",
+        "start_s": 36.75,
+        "path": "frames/F019.jpg",
+        "parent": null
+      },
+      "F020": {
+        "type": "image",
+        "start_s": 38.0,
+        "path": "frames/F020.jpg",
+        "parent": null
+      },
+      "F021": {
+        "type": "image",
+        "start_s": 40.75,
+        "path": "frames/F021.jpg",
+        "parent": null
+      },
+      "F022": {
+        "type": "image",
+        "start_s": 43.0,
+        "path": "frames/F022.jpg",
+        "parent": null
+      },
+      "F023": {
+        "type": "image",
+        "start_s": 46.25,
+        "path": "frames/F023.jpg",
+        "parent": null
+      },
+      "F024": {
+        "type": "image",
+        "start_s": 46.5,
+        "path": "frames/F024.jpg",
+        "parent": null
+      },
+      "F025": {
+        "type": "image",
+        "start_s": 48.75,
+        "path": "frames/F025.jpg",
+        "parent": null
+      },
+      "F026": {
+        "type": "image",
+        "start_s": 51.5,
+        "path": "frames/F026.jpg",
+        "parent": null
+      },
+      "F027": {
+        "type": "image",
+        "start_s": 54.25,
+        "path": "frames/F027.jpg",
+        "parent": null
+      },
+      "F028": {
+        "type": "image",
+        "start_s": 56.25,
+        "path": "frames/F028.jpg",
+        "parent": null
+      },
+      "F029": {
+        "type": "image",
+        "start_s": 57.75,
+        "path": "frames/F029.jpg",
+        "parent": null
+      },
+      "F030": {
+        "type": "image",
+        "start_s": 59.5,
+        "path": "frames/F030.jpg",
+        "parent": null
+      },
+      "F031": {
+        "type": "image",
+        "start_s": 63.0,
+        "path": "frames/F031.jpg",
+        "parent": null
+      },
+      "F032": {
+        "type": "image",
+        "start_s": 64.25,
+        "path": "frames/F032.jpg",
+        "parent": null
+      },
+      "F033": {
+        "type": "image",
+        "start_s": 67.5,
+        "path": "frames/F033.jpg",
+        "parent": null
+      },
+      "F034": {
+        "type": "image",
+        "start_s": 68.25,
+        "path": "frames/F034.jpg",
+        "parent": null
+      },
+      "F035": {
+        "type": "image",
+        "start_s": 70.25,
+        "path": "frames/F035.jpg",
+        "parent": null
+      },
+      "F036": {
+        "type": "image",
+        "start_s": 73.25,
+        "path": "frames/F036.jpg",
+        "parent": null
+      },
+      "F037": {
+        "type": "image",
+        "start_s": 74.25,
+        "path": "frames/F037.jpg",
+        "parent": null
+      },
+      "F038": {
+        "type": "image",
+        "start_s": 76.25,
+        "path": "frames/F038.jpg",
+        "parent": null
+      },
+      "F039": {
+        "type": "image",
+        "start_s": 78.25,
+        "path": "frames/F039.jpg",
+        "parent": null
+      },
+      "F040": {
+        "type": "image",
+        "start_s": 80.25,
+        "path": "frames/F040.jpg",
+        "parent": null
+      },
+      "F041": {
+        "type": "image",
+        "start_s": 82.5,
+        "path": "frames/F041.jpg",
+        "parent": null
+      },
+      "F042": {
+        "type": "image",
+        "start_s": 83.25,
+        "path": "frames/F042.jpg",
+        "parent": null
+      },
+      "F043": {
+        "type": "image",
+        "start_s": 85.5,
+        "path": "frames/F043.jpg",
+        "parent": null
+      },
+      "F044": {
+        "type": "image",
+        "start_s": 87.0,
+        "path": "frames/F044.jpg",
+        "parent": null
+      },
+      "F045": {
+        "type": "image",
+        "start_s": 89.5,
+        "path": "frames/F045.jpg",
+        "parent": null
+      },
+      "F046": {
+        "type": "image",
+        "start_s": 92.5,
+        "path": "frames/F046.jpg",
+        "parent": null
+      },
+      "F047": {
+        "type": "image",
+        "start_s": 93.75,
+        "path": "frames/F047.jpg",
+        "parent": null
+      },
+      "F048": {
+        "type": "image",
+        "start_s": 96.0,
+        "path": "frames/F048.jpg",
+        "parent": null
+      },
+      "F049": {
+        "type": "image",
+        "start_s": 98.75,
+        "path": "frames/F049.jpg",
+        "parent": null
+      },
+      "F050": {
+        "type": "image",
+        "start_s": 100.5,
+        "path": "frames/F050.jpg",
+        "parent": null
+      },
+      "F051": {
+        "type": "image",
+        "start_s": 103.25,
+        "path": "frames/F051.jpg",
+        "parent": null
+      },
+      "F052": {
+        "type": "image",
+        "start_s": 105.0,
+        "path": "frames/F052.jpg",
+        "parent": null
+      },
+      "F053": {
+        "type": "image",
+        "start_s": 107.5,
+        "path": "frames/F053.jpg",
+        "parent": null
+      },
+      "F054": {
+        "type": "image",
+        "start_s": 108.0,
+        "path": "frames/F054.jpg",
+        "parent": null
+      },
+      "F055": {
+        "type": "image",
+        "start_s": 110.25,
+        "path": "frames/F055.jpg",
+        "parent": null
+      },
+      "F056": {
+        "type": "image",
+        "start_s": 112.0,
+        "path": "frames/F056.jpg",
+        "parent": null
+      },
+      "F057": {
+        "type": "image",
+        "start_s": 114.75,
+        "path": "frames/F057.jpg",
+        "parent": null
+      },
+      "F058": {
+        "type": "image",
+        "start_s": 117.0,
+        "path": "frames/F058.jpg",
+        "parent": null
+      },
+      "F059": {
+        "type": "image",
+        "start_s": 120.0,
+        "path": "frames/F059.jpg",
+        "parent": null
+      },
+      "F060": {
+        "type": "image",
+        "start_s": 120.25,
+        "path": "frames/F060.jpg",
+        "parent": null
+      },
+      "F061": {
+        "type": "image",
+        "start_s": 123.5,
+        "path": "frames/F061.jpg",
+        "parent": null
+      },
+      "F062": {
+        "type": "image",
+        "start_s": 125.25,
+        "path": "frames/F062.jpg",
+        "parent": null
+      },
+      "F063": {
+        "type": "image",
+        "start_s": 128.0,
+        "path": "frames/F063.jpg",
+        "parent": null
+      },
+      "F064": {
+        "type": "image",
+        "start_s": 130.0,
+        "path": "frames/F064.jpg",
+        "parent": null
+      },
+      "F065": {
+        "type": "image",
+        "start_s": 132.75,
+        "path": "frames/F065.jpg",
+        "parent": null
+      },
+      "F066": {
+        "type": "image",
+        "start_s": 133.0,
+        "path": "frames/F066.jpg",
+        "parent": null
+      },
+      "F067": {
+        "type": "image",
+        "start_s": 136.25,
+        "path": "frames/F067.jpg",
+        "parent": null
+      },
+      "F068": {
+        "type": "image",
+        "start_s": 138.5,
+        "path": "frames/F068.jpg",
+        "parent": null
+      },
+      "F069": {
+        "type": "image",
+        "start_s": 139.25,
+        "path": "frames/F069.jpg",
+        "parent": null
+      },
+      "F070": {
+        "type": "image",
+        "start_s": 142.75,
+        "path": "frames/F070.jpg",
+        "parent": null
+      },
+      "F071": {
+        "type": "image",
+        "start_s": 144.75,
+        "path": "frames/F071.jpg",
+        "parent": null
+      },
+      "F072": {
+        "type": "image",
+        "start_s": 146.75,
+        "path": "frames/F072.jpg",
+        "parent": null
+      },
+      "F073": {
+        "type": "image",
+        "start_s": 148.75,
+        "path": "frames/F073.jpg",
+        "parent": null
+      },
+      "F074": {
+        "type": "image",
+        "start_s": 151.0,
+        "path": "frames/F074.jpg",
+        "parent": null
+      },
+      "F075": {
+        "type": "image",
+        "start_s": 154.0,
+        "path": "frames/F075.jpg",
+        "parent": null
+      },
+      "F076": {
+        "type": "image",
+        "start_s": 154.25,
+        "path": "frames/F076.jpg",
+        "parent": null
+      },
+      "U001": {
+        "type": "speech",
+        "start_s": 0.0,
+        "end_s": 8.7,
+        "text": "好 第一步 主张仪器 检查中和气密性 拿出室管"
+      },
+      "U002": {
+        "type": "speech",
+        "start_s": 8.7,
+        "end_s": 15.5,
+        "text": "将活塞旋转进室管中 拿出大烧杯"
+      },
+      "U003": {
+        "type": "speech",
+        "start_s": 15.5,
+        "end_s": 23.1,
+        "text": "先将导广放进水中 用手紧握室管"
+      },
+      "U004": {
+        "type": "speech",
+        "start_s": 23.1,
+        "end_s": 31.6,
+        "text": "观察有气泡冒出 说明气密性养好"
+      },
+      "U005": {
+        "type": "speech",
+        "start_s": 31.6,
+        "end_s": 44.3,
+        "text": "第二步 装作室径 打开瓶盖 瓶塞 放放 拿出钥匙"
+      },
+      "U006": {
+        "type": "speech",
+        "start_s": 44.3,
+        "end_s": 55.8,
+        "text": "室管又先进行横放 送进室管底部 竖气"
+      },
+      "U007": {
+        "type": "speech",
+        "start_s": 55.8,
+        "end_s": 60.6,
+        "text": "钥匙又用紫巾擦拭"
+      },
+      "U008": {
+        "type": "speech",
+        "start_s": 60.6,
+        "end_s": 65.4,
+        "text": "然后将紫巾扔到废气入缸"
+      },
+      "U009": {
+        "type": "speech",
+        "start_s": 65.4,
+        "end_s": 69.3,
+        "text": "塞子盖好 放回原处"
+      },
+      "U010": {
+        "type": "speech",
+        "start_s": 69.3,
+        "end_s": 78.8,
+        "text": "主张仪器 拿出解架台 先放好酒精灯"
+      },
+      "U011": {
+        "type": "speech",
+        "start_s": 78.8,
+        "end_s": 87.8,
+        "text": "拿出镊子 夹取玉床棉花"
+      },
+      "U012": {
+        "type": "speech",
+        "start_s": 87.8,
+        "end_s": 92.5,
+        "text": "旋转进"
+      },
+      "U013": {
+        "type": "speech",
+        "start_s": 92.5,
+        "end_s": 98.4,
+        "text": "先将室管横着放进"
+      },
+      "U014": {
+        "type": "speech",
+        "start_s": 98.4,
+        "end_s": 101.3,
+        "text": "先装好"
+      },
+      "U015": {
+        "type": "speech",
+        "start_s": 101.3,
+        "end_s": 104.5,
+        "text": "夹子夹取位置 大概在棉花的后面"
+      },
+      "U016": {
+        "type": "speech",
+        "start_s": 104.5,
+        "end_s": 110.9,
+        "text": "室管略向下倾斜"
+      },
+      "U017": {
+        "type": "speech",
+        "start_s": 110.9,
+        "end_s": 115.5,
+        "text": "导广放进集气瓶中 盖好瓶盖"
+      },
+      "U018": {
+        "type": "speech",
+        "start_s": 115.5,
+        "end_s": 118.7,
+        "text": "这个时候举手寺乙瓢室已经完成"
+      },
+      "U019": {
+        "type": "speech",
+        "start_s": 118.7,
+        "end_s": 122.1,
+        "text": "待导师检查完毕后 开始拆卸仪器"
+      },
+      "U020": {
+        "type": "speech",
+        "start_s": 122.1,
+        "end_s": 133.0,
+        "text": "从集气瓶之端 开始拆卸"
+      },
+      "U021": {
+        "type": "speech",
+        "start_s": 133.0,
+        "end_s": 138.0,
+        "text": "用镊子将棉花夹出 扔到废气入缸"
+      },
+      "U022": {
+        "type": "speech",
+        "start_s": 138.0,
+        "end_s": 142.3,
+        "text": "多余的鱼花纳倒进回收鱼花纳的烧杯中"
+      },
+      "U023": {
+        "type": "speech",
+        "start_s": 142.3,
+        "end_s": 146.9,
+        "text": "将室管放好"
+      },
+      "U024": {
+        "type": "speech",
+        "start_s": 146.9,
+        "end_s": 153.9,
+        "text": "然后简单擦拭桌面 实验结束"
+      }
+    }
+  }
+}

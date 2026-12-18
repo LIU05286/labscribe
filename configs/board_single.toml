@@ -1,0 +1,44 @@
+# 单机位实机配置（当前只接了一台 RealSense 455，USB3 / USB 路径 2-2）
+# 用途：手势识别联调 + 单机位链路验证
+# 双机位版本见 configs/board.toml、configs/board_gesture.toml
+
+[experiment]
+title = "单机位联调：480p30 动作触发抽帧"
+operator = "sunrise"
+
+[capture]
+camera_index = 4
+width = 1280
+height = 720
+fps = 30
+warmup_frames = 45   # 实测 30 帧左右 AE 收敛；留一点余量
+drain_reads = 3
+baseline_interval_s = 3.0
+burst_interval_s = 0.15
+motion_threshold = 0.010   # 720p30 初值，待用 motion.jsonl 标定
+blur_threshold = 20.0
+motion_pixel_delta = 20
+motion_hold_s = 0.8
+interrupt_on_motion = true
+
+[[capture.cameras]]
+name = "cam1"
+index = 4          # 兜底
+match = "2-2"      # USB 路径；插拔后变号也不影响（scripts/find_cameras.py 可查）
+width = 1280
+height = 720
+fps = 30           # 这台在 USB3 口上，720p30 带宽够用
+
+[[capture.cameras.roi]]
+name = "desk_hands"
+x = 200
+y = 420
+width = 760
+height = 300
+
+[report]
+provider = "deepseek"
+model = "deepseek-flash"
+base_url = "https://api.deepseek.com"
+asr_provider = "whisper"
+prompt_version = "v1"

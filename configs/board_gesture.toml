@@ -1,0 +1,60 @@
+# 手势识别实验专用配置：低分辨率高帧率，减少运动模糊
+#   cam1 = RealSense 435i /dev/video4  （640x480@30）
+#   cam2 = RealSense 455  /dev/video10  （640x480@30）
+# 用途：验证"双机位 + 多模态模型能否判断手势"，不是正式实验配置。
+
+[experiment]
+title = "手势识别联调：双机位 480p30"
+operator = "sunrise"
+
+[capture]
+camera_index = 4
+width = 640
+height = 480
+fps = 30
+warmup_frames = 30
+drain_reads = 3
+baseline_interval_s = 3.0
+burst_interval_s = 0.15
+motion_threshold = 0.008   # 480p30 下逐帧变化只有 15fps 的 1/4 左右，阈值同步下调
+blur_threshold = 20.0
+motion_pixel_delta = 20
+motion_hold_s = 0.8
+interrupt_on_motion = true
+
+[[capture.cameras]]
+name = "cam1"
+index = 4          # 兜底；正常按 match 解析
+match = "4-2"     # USB 路径（scripts/find_cameras.py 可查）
+width = 640
+height = 480
+fps = 30
+
+[[capture.cameras.roi]]
+name = "upper_body"
+x = 160
+y = 60
+width = 320
+height = 300
+
+[[capture.cameras]]
+name = "cam2"
+index = 10         # 兜底；正常按 match 解析
+match = "1-2"
+width = 640
+height = 480
+fps = 30
+
+[[capture.cameras.roi]]
+name = "upper_body"
+x = 160
+y = 60
+width = 320
+height = 300
+
+[report]
+provider = "deepseek"
+model = "deepseek-flash"
+base_url = "https://api.deepseek.com"
+asr_provider = "whisper"
+prompt_version = "v1"

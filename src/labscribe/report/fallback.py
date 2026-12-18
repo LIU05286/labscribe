@@ -5,6 +5,7 @@ from collections.abc import Iterable
 
 from ..audio.align import TimelineBlock, align_timeline
 from ..models import Timeline, Utterance
+from .digest import motion_events
 from .prompt import format_seconds
 
 
@@ -52,6 +53,21 @@ def _render_timeline(blocks: tuple[TimelineBlock, ...]) -> list[str]:
     return lines
 
 
+def _render_events(timeline: Timeline) -> list[str]:
+    events = motion_events(timeline)
+    if not events:
+        return ["- 全程未出现超过阈值的画面变化，按平缓期节奏采集。"]
+    lines: list[str] = []
+    for index, event in enumerate(events, start=1):
+        marker = "**[含人工标记]** " if event.critical else ""
+        lines.append(
+            f"- {marker}`{format_seconds(event.start_s)}-{format_seconds(event.end_s)}` "
+            f"持续 {event.duration_s:.1f}s，峰值变化 {event.peak_motion * 100:.1f}% 像素，"
+            f"关键帧 {event.frames} 张。"
+        )
+    return lines
+
+
 def render_fallback_report(timeline: Timeline) -> str:
     blocks = align_timeline(timeline)
     utterances = _unique_utterances(
@@ -71,6 +87,9 @@ def render_fallback_report(timeline: Timeline) -> str:
         "",
         "## 实验时间线",
         *_render_timeline(blocks),
+        "",
+        "## 动作事件（自适应抽帧）",
+        *_render_events(timeline),
         "",
         "## 关键现象",
     ]

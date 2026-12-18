@@ -33,7 +33,7 @@ def align_timeline(timeline: Timeline, window_s: float = 3.0) -> tuple[TimelineB
         matched.update(nearby)
         blocks.append(TimelineBlock(frame.timestamp_s, frame, nearby))
     for utterance in timeline.utterances:
-        if utterance.critical and utterance not in matched:
+        if utterance not in matched:
             midpoint = (utterance.start_s + utterance.end_s) / 2.0
             blocks.append(TimelineBlock(midpoint, None, (utterance,)))
     return tuple(sorted(blocks, key=lambda block: block.timestamp_s))

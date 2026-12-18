@@ -1,45 +1,36 @@
-# Python
+# Embedded Python runtime and binaries
+Lib/
+/*.dll
+/*.pyd
+/*.exe
+/*.zip
+/*.cat
+/python312._pth
+
+# Large models and bundled third-party binaries
+data/models/
+vendor/
+
+# Local user data, runtime outputs, and API key settings
+userdata/
+
+# Sample large video
+/Videos2026-11-23_145600_469.mp4
+
+# Python cache
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
-.venv/
-venv/
 .pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
 
-# Local configuration and secrets
+# Environment and secrets
 .env
 .env.*
-!.env.example
-*.pem
-*.key
 
-# Experiment data and generated artifacts
-artifacts/*
-!artifacts/README.md
-data/raw/*
-!data/raw/README.md
-runtime/*
-!runtime/README.md
-*.mp4
-*.mov
-*.mkv
-*.wav
-*.mp3
-*.m4a
-*.jpg
-*.jpeg
-*.png
-
-# Editors and operating systems
-.idea/
-.vscode/
+# OS / IDE files
 .DS_Store
 Thumbs.db
-
-# CAD and slicer caches
-*.3mf.bak
-*.stl.bak
-
+desktop.ini
+.vscode/
+.idea/

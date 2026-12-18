@@ -1,0 +1,17 @@
+{
+  "source": "Videos2026-11-23_145600_469.mp4",
+  "duration_s": 154.607143,
+  "sample_fps": 4,
+  "candidate_frames": 618,
+  "selected_frames": 76,
+  "audio_track": true,
+  "speech_segments": 24,
+  "whisper_model": null,
+  "transcription_status": "supplied",
+  "selector": "motion_and_sharpness",
+  "max_frames": 76,
+  "anchors_s": [
+    82.5
+  ],
+  "transcript_source": "../C部分_1123视频实跑/asr.json"
+}

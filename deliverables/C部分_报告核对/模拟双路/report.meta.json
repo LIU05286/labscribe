@@ -1,0 +1,15 @@
+{
+  "mode": "imported_observations",
+  "model": null,
+  "simulation": true,
+  "offset_b": 0.0,
+  "tolerance": 3,
+  "reference_context_provided": false,
+  "cameras": [
+    "A",
+    "B"
+  ],
+  "status": "draft",
+  "human_review": "pending",
+  "validated_reference_count": 70
+}

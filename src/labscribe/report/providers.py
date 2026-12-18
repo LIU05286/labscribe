@@ -17,7 +17,8 @@ class OpenAICompatibleProvider:
         base_url: str,
         api_key: str,
         model: str,
-        timeout_s: float = 180.0,
+        timeout_s: float = 240.0,
+        extra_payload: dict[str, Any] | None = None,
     ) -> None:
         if not api_key.strip():
             raise ValueError("api_key must not be empty")
@@ -25,6 +26,8 @@ class OpenAICompatibleProvider:
         self.api_key = api_key
         self.model = model
         self.timeout_s = timeout_s
+        self.last_usage: dict[str, Any] | None = None
+        self.extra_payload = dict(extra_payload or {})
 
     @property
     def endpoint(self) -> str:
@@ -33,11 +36,12 @@ class OpenAICompatibleProvider:
         return f"{self.base_url}/chat/completions"
 
     def complete(self, messages: list[dict[str, Any]]) -> str:
-        payload = {
+        payload: dict[str, Any] = {
             "model": self.model,
             "messages": messages,
             "temperature": 0.1,
         }
+        payload.update(self.extra_payload)
         request = urllib.request.Request(
             self.endpoint,
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -58,6 +62,9 @@ class OpenAICompatibleProvider:
             raise RuntimeError(f"report API is unreachable: {exc.reason}") from exc
         try:
             data = json.loads(body)
+            usage = data.get("usage")
+            if isinstance(usage, dict):
+                self.last_usage = usage
             content = data["choices"][0]["message"]["content"]
         except (json.JSONDecodeError, KeyError, IndexError, TypeError) as exc:
             raise RuntimeError("report API returned an unexpected response") from exc

@@ -28,6 +28,22 @@ def open_camera(index: int, width: int, height: int, fps: int) -> Any:
     return camera
 
 
+def open_video(path: str | Path) -> Any:
+    """把视频文件当成"摄像头"：返回 cv2.VideoCapture 和它的原生 fps。"""
+    cv2 = _cv2()
+    capture = cv2.VideoCapture(str(path))
+    if not capture.isOpened():
+        capture.release()
+        raise RuntimeError(f"unable to open video: {path}")
+    return capture
+
+
+def video_fps(capture: Any, default: float = 30.0) -> float:
+    cv2 = _cv2()
+    fps = float(capture.get(cv2.CAP_PROP_FPS) or 0.0)
+    return fps if fps > 0 else default
+
+
 def warm_up_camera(camera: Any, frames: int) -> None:
     for _ in range(frames):
         ok, _ = camera.read()
@@ -56,12 +72,46 @@ def gray_thumbnail(frame: Any, width: int = 320) -> Any:
     return cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
 
-def motion_score(previous_gray: Any, current_gray: Any) -> float:
+def motion_score(
+    previous_gray: Any,
+    current_gray: Any,
+    *,
+    pixel_delta: int = 18,
+    blur: int = 9,
+) -> float:
+    """画面变化比例：先高斯去噪，再统计灰度差超过 pixel_delta 的像素占比。
+
+    相比"平均绝对差 / 255"，这个指标对自动曝光的整体漂移不敏感，只对
+    局部真实变化（手、器皿、液面）有反应，数值也直观：0.05 表示 5% 像素在动。
+    """
     cv2 = _cv2()
     if previous_gray.shape != current_gray.shape:
         current_gray = cv2.resize(current_gray, (previous_gray.shape[1], previous_gray.shape[0]))
-    difference = cv2.absdiff(previous_gray, current_gray)
-    return float(difference.mean() / 255.0)
+    if blur and blur >= 3:
+        kernel = (int(blur) | 1, int(blur) | 1)
+        previous_blurred = cv2.GaussianBlur(previous_gray, kernel, 0)
+        current_blurred = cv2.GaussianBlur(current_gray, kernel, 0)
+    else:
+        previous_blurred, current_blurred = previous_gray, current_gray
+    difference = cv2.absdiff(previous_blurred, current_blurred)
+    _, mask = cv2.threshold(difference, int(pixel_delta), 255, cv2.THRESH_BINARY)
+    return float(cv2.countNonZero(mask)) / float(mask.size)
+
+
+def dot_pattern_ratio(frame: Any, *, width: int = 320, threshold: int = 22) -> float:
+    """估算画面里"紫红色点阵"的像素占比。
+
+    RealSense 的 IR 投影器在部分会话里会漏进彩色流，画面布满紫红色小点。
+    点阵像素满足 (R+B)/2 - G > threshold，干净画面通常 < 0.005，点阵画面约 0.05。
+    """
+    cv2 = _cv2()
+    height, current_width = frame.shape[:2]
+    if current_width > width:
+        scale = width / current_width
+        frame = cv2.resize(frame, (width, max(1, int(height * scale))))
+    blue, green, red = cv2.split(frame.astype("float32"))
+    magenta = ((red + blue) / 2.0 - green) > threshold
+    return float(magenta.mean())
 
 
 def laplacian_sharpness(gray: Any) -> float:

@@ -1,0 +1,864 @@
+{
+  "meta": {
+    "experiment_id": "Videos2026-11-23_145600_469",
+    "title": "实验装置操作记录",
+    "started_at": "",
+    "operator": ""
+  },
+  "frames": [
+    {
+      "timestamp_s": 0.0,
+      "path": "frames/F001.jpg",
+      "sharpness": 2510.0787076171696,
+      "motion": 0.0,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "start"
+    },
+    {
+      "timestamp_s": 0.5,
+      "path": "frames/F002.jpg",
+      "sharpness": 2494.854289247172,
+      "motion": 0.017539445465686275,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 3.5,
+      "path": "frames/F003.jpg",
+      "sharpness": 1738.3732263615505,
+      "motion": 0.0822054993872549,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 6.0,
+      "path": "frames/F004.jpg",
+      "sharpness": 2961.688614240227,
+      "motion": 0.13642233455882352,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 7.25,
+      "path": "frames/F005.jpg",
+      "sharpness": 2901.3173300756735,
+      "motion": 0.12010723039215686,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 8.75,
+      "path": "frames/F006.jpg",
+      "sharpness": 2865.20216617767,
+      "motion": 0.10600260416666667,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 12.5,
+      "path": "frames/F007.jpg",
+      "sharpness": 2748.1219890542234,
+      "motion": 0.04394109987745098,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 13.5,
+      "path": "frames/F008.jpg",
+      "sharpness": 2012.092214125283,
+      "motion": 0.1323740042892157,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 15.0,
+      "path": "frames/F009.jpg",
+      "sharpness": 2037.3597717948553,
+      "motion": 0.12460133272058824,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 17.0,
+      "path": "frames/F010.jpg",
+      "sharpness": 2784.845946204717,
+      "motion": 0.04849188112745098,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 20.0,
+      "path": "frames/F011.jpg",
+      "sharpness": 2710.3242268752288,
+      "motion": 0.1046740962009804,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 21.5,
+      "path": "frames/F012.jpg",
+      "sharpness": 2497.618100518996,
+      "motion": 0.04059129901960784,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 24.25,
+      "path": "frames/F013.jpg",
+      "sharpness": 2568.5122331202915,
+      "motion": 0.023118489583333332,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 26.5,
+      "path": "frames/F014.jpg",
+      "sharpness": 2626.273780441999,
+      "motion": 0.09461703431372549,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 28.25,
+      "path": "frames/F015.jpg",
+      "sharpness": 2758.505260556873,
+      "motion": 0.09615425857843138,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 31.0,
+      "path": "frames/F016.jpg",
+      "sharpness": 2678.9741585697275,
+      "motion": 0.10638250612745098,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 31.75,
+      "path": "frames/F017.jpg",
+      "sharpness": 2625.2609479196017,
+      "motion": 0.11023820465686275,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 34.0,
+      "path": "frames/F018.jpg",
+      "sharpness": 2358.4780213154245,
+      "motion": 0.0812094056372549,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 36.75,
+      "path": "frames/F019.jpg",
+      "sharpness": 2626.86469770902,
+      "motion": 0.09842562806372548,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 38.0,
+      "path": "frames/F020.jpg",
+      "sharpness": 2996.5982905982905,
+      "motion": 0.08092907475490196,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 40.75,
+      "path": "frames/F021.jpg",
+      "sharpness": 3074.0390763770138,
+      "motion": 0.020467984068627453,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 43.0,
+      "path": "frames/F022.jpg",
+      "sharpness": 3006.4550517993744,
+      "motion": 0.09582107843137255,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 46.25,
+      "path": "frames/F023.jpg",
+      "sharpness": 2141.2199687701313,
+      "motion": 0.10391007965686275,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 46.5,
+      "path": "frames/F024.jpg",
+      "sharpness": 2243.7566617949196,
+      "motion": 0.07690295649509804,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 48.75,
+      "path": "frames/F025.jpg",
+      "sharpness": 2733.4933965136447,
+      "motion": 0.02697686887254902,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 51.5,
+      "path": "frames/F026.jpg",
+      "sharpness": 2432.4817829943236,
+      "motion": 0.07323759191176471,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 54.25,
+      "path": "frames/F027.jpg",
+      "sharpness": 2039.2580982541556,
+      "motion": 0.11840609681372549,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 56.25,
+      "path": "frames/F028.jpg",
+      "sharpness": 2303.9099899218945,
+      "motion": 0.12381050857843137,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 57.75,
+      "path": "frames/F029.jpg",
+      "sharpness": 2490.234929710434,
+      "motion": 0.08419806985294118,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 59.5,
+      "path": "frames/F030.jpg",
+      "sharpness": 2446.4620390124055,
+      "motion": 0.04361289828431372,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 63.0,
+      "path": "frames/F031.jpg",
+      "sharpness": 2342.352722370147,
+      "motion": 0.09138710171568627,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 64.25,
+      "path": "frames/F032.jpg",
+      "sharpness": 2830.1818355382916,
+      "motion": 0.11634076286764707,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 67.5,
+      "path": "frames/F033.jpg",
+      "sharpness": 2556.4749816812546,
+      "motion": 0.10296606924019608,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 68.25,
+      "path": "frames/F034.jpg",
+      "sharpness": 2376.2467191389915,
+      "motion": 0.11665670955882353,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 70.25,
+      "path": "frames/F035.jpg",
+      "sharpness": 2113.8729610844994,
+      "motion": 0.09060240502450981,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 73.25,
+      "path": "frames/F036.jpg",
+      "sharpness": 2710.857389871355,
+      "motion": 0.09280292585784314,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 74.25,
+      "path": "frames/F037.jpg",
+      "sharpness": 2605.691844153713,
+      "motion": 0.09337928921568628,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 76.25,
+      "path": "frames/F038.jpg",
+      "sharpness": 2123.4920086103693,
+      "motion": 0.11019301470588236,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 78.25,
+      "path": "frames/F039.jpg",
+      "sharpness": 2312.857853617011,
+      "motion": 0.11607728247549019,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 80.25,
+      "path": "frames/F040.jpg",
+      "sharpness": 2505.1684383690895,
+      "motion": 0.06795343137254901,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 82.5,
+      "path": "frames/F041.jpg",
+      "sharpness": 2564.547068543126,
+      "motion": 0.018901654411764706,
+      "critical": true,
+      "rois": [],
+      "capture_reason": "anchor"
+    },
+    {
+      "timestamp_s": 83.25,
+      "path": "frames/F042.jpg",
+      "sharpness": 2618.8946949807755,
+      "motion": 0.0790085018382353,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 85.5,
+      "path": "frames/F043.jpg",
+      "sharpness": 2455.613542511996,
+      "motion": 0.07407130821078431,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 87.0,
+      "path": "frames/F044.jpg",
+      "sharpness": 2247.838416976721,
+      "motion": 0.05754940257352941,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 89.5,
+      "path": "frames/F045.jpg",
+      "sharpness": 2339.900923933993,
+      "motion": 0.026861596200980394,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 92.5,
+      "path": "frames/F046.jpg",
+      "sharpness": 2825.4011554185804,
+      "motion": 0.05963158700980392,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 93.75,
+      "path": "frames/F047.jpg",
+      "sharpness": 2800.1016650822307,
+      "motion": 0.05588771446078431,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 96.0,
+      "path": "frames/F048.jpg",
+      "sharpness": 2567.7301728931766,
+      "motion": 0.024177772671568627,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 98.75,
+      "path": "frames/F049.jpg",
+      "sharpness": 2507.6548732107594,
+      "motion": 0.03176202512254902,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 100.5,
+      "path": "frames/F050.jpg",
+      "sharpness": 2533.3247490536864,
+      "motion": 0.07578852634803922,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 103.25,
+      "path": "frames/F051.jpg",
+      "sharpness": 2517.6037946596807,
+      "motion": 0.04629327512254902,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 105.0,
+      "path": "frames/F052.jpg",
+      "sharpness": 2288.8762892280392,
+      "motion": 0.07897212009803922,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 107.5,
+      "path": "frames/F053.jpg",
+      "sharpness": 2442.9296970157775,
+      "motion": 0.0749640012254902,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 108.0,
+      "path": "frames/F054.jpg",
+      "sharpness": 2735.7018154152106,
+      "motion": 0.1138296568627451,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 110.25,
+      "path": "frames/F055.jpg",
+      "sharpness": 1895.9897445981337,
+      "motion": 0.09560317095588235,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 112.0,
+      "path": "frames/F056.jpg",
+      "sharpness": 2296.626064731783,
+      "motion": 0.06673253676470588,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 114.75,
+      "path": "frames/F057.jpg",
+      "sharpness": 2439.4269928318568,
+      "motion": 0.11230085784313726,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 117.0,
+      "path": "frames/F058.jpg",
+      "sharpness": 2416.607511333727,
+      "motion": 0.09730085784313726,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 120.0,
+      "path": "frames/F059.jpg",
+      "sharpness": 2521.190747803614,
+      "motion": 0.07550704656862745,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 120.25,
+      "path": "frames/F060.jpg",
+      "sharpness": 2657.2669947827917,
+      "motion": 0.06978783700980393,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 123.5,
+      "path": "frames/F061.jpg",
+      "sharpness": 2692.8318053321364,
+      "motion": 0.043209252450980395,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 125.25,
+      "path": "frames/F062.jpg",
+      "sharpness": 2454.63511713644,
+      "motion": 0.1398464307598039,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 128.0,
+      "path": "frames/F063.jpg",
+      "sharpness": 2761.653728956944,
+      "motion": 0.1278335631127451,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 130.0,
+      "path": "frames/F064.jpg",
+      "sharpness": 3030.8824634652115,
+      "motion": 0.12618298100490197,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 132.75,
+      "path": "frames/F065.jpg",
+      "sharpness": 2586.7636109914292,
+      "motion": 0.10445848651960785,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 133.0,
+      "path": "frames/F066.jpg",
+      "sharpness": 2627.714079563693,
+      "motion": 0.0806280637254902,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 136.25,
+      "path": "frames/F067.jpg",
+      "sharpness": 2557.0319166919694,
+      "motion": 0.08188227634803921,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "coverage"
+    },
+    {
+      "timestamp_s": 138.5,
+      "path": "frames/F068.jpg",
+      "sharpness": 2207.763175323335,
+      "motion": 0.11036266850490196,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 139.25,
+      "path": "frames/F069.jpg",
+      "sharpness": 2277.809609812586,
+      "motion": 0.15423943014705882,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 142.75,
+      "path": "frames/F070.jpg",
+      "sharpness": 2918.3257408272925,
+      "motion": 0.11142195159313725,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 144.75,
+      "path": "frames/F071.jpg",
+      "sharpness": 2730.1254042050746,
+      "motion": 0.10140816482843137,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 146.75,
+      "path": "frames/F072.jpg",
+      "sharpness": 1844.7801939699834,
+      "motion": 0.15122242647058823,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 148.75,
+      "path": "frames/F073.jpg",
+      "sharpness": 1977.9197116223215,
+      "motion": 0.11188534007352942,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 151.0,
+      "path": "frames/F074.jpg",
+      "sharpness": 2303.2950424965074,
+      "motion": 0.1516796875,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 154.0,
+      "path": "frames/F075.jpg",
+      "sharpness": 4331.469720420372,
+      "motion": 0.5220592064950981,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "motion"
+    },
+    {
+      "timestamp_s": 154.25,
+      "path": "frames/F076.jpg",
+      "sharpness": 4312.166830773389,
+      "motion": 0.0013606770833333333,
+      "critical": false,
+      "rois": [],
+      "capture_reason": "end"
+    }
+  ],
+  "utterances": [
+    {
+      "start_s": 0.0,
+      "end_s": 8.7,
+      "text": "好 第一步 主张仪器 检查中和气密性 拿出室管",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 8.7,
+      "end_s": 15.5,
+      "text": "将活塞旋转进室管中 拿出大烧杯",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 15.5,
+      "end_s": 23.1,
+      "text": "先将导广放进水中 用手紧握室管",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 23.1,
+      "end_s": 31.6,
+      "text": "观察有气泡冒出 说明气密性养好",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 31.6,
+      "end_s": 44.3,
+      "text": "第二步 装作室径 打开瓶盖 瓶塞 放放 拿出钥匙",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 44.3,
+      "end_s": 55.8,
+      "text": "室管又先进行横放 送进室管底部 竖气",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 55.8,
+      "end_s": 60.6,
+      "text": "钥匙又用紫巾擦拭",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 60.6,
+      "end_s": 65.4,
+      "text": "然后将紫巾扔到废气入缸",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 65.4,
+      "end_s": 69.3,
+      "text": "塞子盖好 放回原处",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 69.3,
+      "end_s": 78.8,
+      "text": "主张仪器 拿出解架台 先放好酒精灯",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 78.8,
+      "end_s": 87.8,
+      "text": "拿出镊子 夹取玉床棉花",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 87.8,
+      "end_s": 92.5,
+      "text": "旋转进",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 92.5,
+      "end_s": 98.4,
+      "text": "先将室管横着放进",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 98.4,
+      "end_s": 101.3,
+      "text": "先装好",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 101.3,
+      "end_s": 104.5,
+      "text": "夹子夹取位置 大概在棉花的后面",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 104.5,
+      "end_s": 110.9,
+      "text": "室管略向下倾斜",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 110.9,
+      "end_s": 115.5,
+      "text": "导广放进集气瓶中 盖好瓶盖",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 115.5,
+      "end_s": 118.7,
+      "text": "这个时候举手寺乙瓢室已经完成",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 118.7,
+      "end_s": 122.1,
+      "text": "待导师检查完毕后 开始拆卸仪器",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 122.1,
+      "end_s": 133.0,
+      "text": "从集气瓶之端 开始拆卸",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 133.0,
+      "end_s": 138.0,
+      "text": "用镊子将棉花夹出 扔到废气入缸",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 138.0,
+      "end_s": 142.3,
+      "text": "多余的鱼花纳倒进回收鱼花纳的烧杯中",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 142.3,
+      "end_s": 146.9,
+      "text": "将室管放好",
+      "critical": false,
+      "source": "whisper"
+    },
+    {
+      "start_s": 146.9,
+      "end_s": 153.9,
+      "text": "然后简单擦拭桌面 实验结束",
+      "critical": false,
+      "source": "whisper"
+    }
+  ]
+}

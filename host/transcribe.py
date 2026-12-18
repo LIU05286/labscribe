@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 from labscribe.audio import load_utterances
@@ -28,11 +30,18 @@ def extract_audio(media: str | Path, target: Path) -> None:
 
 
 def run_whisper(audio: Path, output_dir: Path, model: str, language: str) -> Path:
+    model_dir = os.environ.get("LABSCRIBE_WHISPER_MODEL_DIR")
+    if not model_dir:
+        model_dir = str(Path(__file__).resolve().parents[1] / "data" / "models" / "whisper")
     command = [
+        sys.executable,
+        "-m",
         "whisper",
         str(audio),
         "--model",
         model,
+        "--model_dir",
+        model_dir,
         "--language",
         language,
         "--output_format",

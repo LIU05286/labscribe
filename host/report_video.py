@@ -1,0 +1,102 @@
+"""Generate a self-contained, reviewable report from one or two aligned runs."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+from labscribe.report import OpenAICompatibleProvider
+from .confidence import score
+from .evidence_fusion import fuse
+from .lab_note import prepare, save_note, write_json
+from .markdown_report import markdown
+from .observation_extractor import extract, validate_observations
+from .protocol import context
+from .review_html import render
+
+
+def build_report(root: Path, *, observations=None, model=None, base_url=None, reference=None,
+                 camera_b=None, observations_b=None, offset_b=0.0, tolerance=2.0,
+                 output=None, simulation=False, batch_size=6, extra_payload=None, api_key=None):
+    root = root.resolve()
+    if not math.isfinite(offset_b) or not math.isfinite(tolerance) or tolerance < 0 or batch_size < 1:
+        raise ValueError("invalid offset, tolerance or batch size")
+    if bool(observations_b) != bool(observations and camera_b) or (simulation and not camera_b):
+        raise ValueError("provide one observations file per camera, or use --model")
+    if camera_b and root == camera_b.resolve():
+        raise ValueError("camera B requires a separate run")
+    out = output or (root / "dual-report" if camera_b else root)
+    out.mkdir(parents=True, exist_ok=True)
+    provider = None
+    if not observations:
+        if not model or not base_url:
+            raise ValueError("pass an observations file or both --model and --base-url")
+        provider = OpenAICompatibleProvider(base_url=base_url, model=model,
+                                            api_key=api_key or os.environ.get("LABSCRIBE_API_KEY") or "local",
+                                            extra_payload=extra_payload)
+    roots = {"A": root}
+    if camera_b:
+        roots["B"] = camera_b.resolve()
+    indexes, groups = {}, {}
+    for cam, path in roots.items():
+        timeline, evidence = prepare(path)
+        if cam == "A":
+            primary = timeline
+        indexes[cam] = evidence
+        source = observations if cam == "A" else observations_b
+        rows = (validate_observations(json.loads(source.read_text(encoding="utf-8")), evidence)
+                if source else extract(path, evidence, provider, context(reference), batch_size))
+        write_json(out / f"extracted_{cam}.json", {"observations": rows})
+        groups[cam] = []
+        for row in rows:
+            keys = row["frames"].keys() or [k for k in row["evidence"] if evidence[k]["type"] == "image"]
+            times = [evidence[k]["start_s"] + (offset_b if cam == "B" else 0)
+                     for k in keys or row["evidence"]]
+            groups[cam].append(dict(score(row, evidence), times=times))
+        write_json(out / f"scored_{cam}.json", groups[cam])
+    events = fuse(groups["A"], groups.get("B"), tolerance, provider)
+    info = {"mode": "model_api" if provider else "imported_observations", "model": model,
+            "simulation": simulation, "offset_b": offset_b, "tolerance": tolerance,
+            "reference_context_provided": bool(reference and provider),
+            "cameras": list(roots)}
+    meta = primary.meta.to_dict()
+    save_note(out, meta, events, info)
+    write_json(out / "sources.json", {cam: {"root": str(path), "index": indexes[cam]}
+                                      for cam, path in roots.items()})
+    if not camera_b and out.resolve() == root:
+        note = [dict(e["views"]["A"], start_s=e["start_s"], review=e["review"]) for e in events]
+        questions = [{"question": r["review"], "evidence": r["evidence"]} for r in note if r["review"]]
+        markdown(root, primary, indexes["A"], note, questions)
+    render(out, meta, info, events, indexes, roots)
+    print(out / "draft_report.html")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--observations", type=Path)
+    source.add_argument("--model")
+    parser.add_argument("--base-url")
+    parser.add_argument("--reference", type=Path, help="optional reference text")
+    parser.add_argument("--camera-b", type=Path)
+    parser.add_argument("--observations-b", type=Path)
+    parser.add_argument("--offset-b", type=float, default=0.0, help="seconds to add to B")
+    parser.add_argument("--tolerance", type=float, default=2.0)
+    parser.add_argument("--batch-size", type=int, default=6)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--simulation", action="store_true")
+    args = parser.parse_args()
+    try:
+        build_report(**{("root" if k == "run" else k): v for k, v in vars(args).items()})
+    except (ValueError, OSError, RuntimeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

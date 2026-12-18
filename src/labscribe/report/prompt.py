@@ -49,7 +49,7 @@ def render_evidence(timeline: Timeline, blocks: tuple[TimelineBlock, ...]) -> st
         if block.frame is not None:
             frame = block.frame
             lines.append(
-                f"[{format_seconds(block.timestamp_s)}] {marker}FRAME {frame.path} "
+                f"[{format_seconds(block.timestamp_s)}] {marker}FRAME[{frame.camera}] {frame.path} "
                 f"reason={frame.capture_reason} sharpness={frame.sharpness:.1f} "
                 f"motion={frame.motion:.3f}"
             )
@@ -71,21 +71,40 @@ def build_messages(
     *,
     window_s: float = 3.0,
     image_data_urls: dict[str, str] | None = None,
+    text_only: bool = False,
+    image_detail: str = "high",
+    capture_context: str = "",
 ) -> list[dict[str, Any]]:
     blocks = align_timeline(timeline, window_s)
     evidence = render_evidence(timeline, blocks)
     metadata = json.dumps(timeline.meta.to_dict(), ensure_ascii=False, indent=2)
-    user_text = (
-        "请根据以下实验证据生成结构化实验记录。若图像附件与路径文字同时出现，"
-        "以图像可见内容和时间戳为依据，并保留证据路径。\n\n"
-        f"实验元数据：\n{metadata}\n\n{evidence}"
-    )
+    sections = [
+        "请根据以下实验证据生成结构化实验记录。"
+        + (
+            "本次上游模型为纯文本接口，没有收到任何图像，"
+            "因此只允许依据结构化摘要与时间戳描述事件，不得描述画面内容。"
+            if text_only
+            else "若图像附件与路径文字同时出现，以图像可见内容和时间戳为依据，并保留证据路径。"
+        )
+    ]
+    if capture_context.strip():
+        sections.append(capture_context.strip())
+    if text_only:
+        from .digest import render_session_digest
+
+        sections.append(render_session_digest(timeline))
+    sections.append(f"实验元数据：\n{metadata}")
+    sections.append(evidence)
+    user_text = "\n\n".join(sections)
     content: str | list[dict[str, Any]] = user_text
     if image_data_urls:
         content = [{"type": "text", "text": user_text}]
+        detail = image_detail if image_detail in {"low", "high", "auto"} else "high"
         for path, data_url in image_data_urls.items():
             content.append({"type": "text", "text": f"图像证据：{path}"})
-            content.append({"type": "image_url", "image_url": {"url": data_url}})
+            content.append(
+                {"type": "image_url", "image_url": {"url": data_url, "detail": detail}}
+            )
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": content},

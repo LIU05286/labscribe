@@ -1,0 +1,553 @@
+[
+  {
+    "time_s": 0.0,
+    "frame": "F001",
+    "speech": [
+      "U001"
+    ]
+  },
+  {
+    "time_s": 0.5,
+    "frame": "F002",
+    "speech": [
+      "U001"
+    ]
+  },
+  {
+    "time_s": 3.5,
+    "frame": "F003",
+    "speech": [
+      "U001"
+    ]
+  },
+  {
+    "time_s": 6.0,
+    "frame": "F004",
+    "speech": [
+      "U001"
+    ]
+  },
+  {
+    "time_s": 7.25,
+    "frame": "F005",
+    "speech": [
+      "U001"
+    ]
+  },
+  {
+    "time_s": 8.75,
+    "frame": "F006",
+    "speech": [
+      "U001",
+      "U002"
+    ]
+  },
+  {
+    "time_s": 12.5,
+    "frame": "F007",
+    "speech": [
+      "U002"
+    ]
+  },
+  {
+    "time_s": 13.5,
+    "frame": "F008",
+    "speech": [
+      "U002"
+    ]
+  },
+  {
+    "time_s": 15.0,
+    "frame": "F009",
+    "speech": [
+      "U002",
+      "U003"
+    ]
+  },
+  {
+    "time_s": 17.0,
+    "frame": "F010",
+    "speech": [
+      "U003"
+    ]
+  },
+  {
+    "time_s": 20.0,
+    "frame": "F011",
+    "speech": [
+      "U003"
+    ]
+  },
+  {
+    "time_s": 21.5,
+    "frame": "F012",
+    "speech": [
+      "U003"
+    ]
+  },
+  {
+    "time_s": 24.25,
+    "frame": "F013",
+    "speech": [
+      "U004"
+    ]
+  },
+  {
+    "time_s": 26.5,
+    "frame": "F014",
+    "speech": [
+      "U004"
+    ]
+  },
+  {
+    "time_s": 28.25,
+    "frame": "F015",
+    "speech": [
+      "U004"
+    ]
+  },
+  {
+    "time_s": 31.0,
+    "frame": "F016",
+    "speech": [
+      "U004",
+      "U005"
+    ]
+  },
+  {
+    "time_s": 31.75,
+    "frame": "F017",
+    "speech": [
+      "U004",
+      "U005"
+    ]
+  },
+  {
+    "time_s": 34.0,
+    "frame": "F018",
+    "speech": [
+      "U005"
+    ]
+  },
+  {
+    "time_s": 36.75,
+    "frame": "F019",
+    "speech": [
+      "U005"
+    ]
+  },
+  {
+    "time_s": 38.0,
+    "frame": "F020",
+    "speech": [
+      "U005"
+    ]
+  },
+  {
+    "time_s": 40.75,
+    "frame": "F021",
+    "speech": [
+      "U005"
+    ]
+  },
+  {
+    "time_s": 43.0,
+    "frame": "F022",
+    "speech": [
+      "U005"
+    ]
+  },
+  {
+    "time_s": 46.25,
+    "frame": "F023",
+    "speech": [
+      "U006"
+    ]
+  },
+  {
+    "time_s": 46.5,
+    "frame": "F024",
+    "speech": [
+      "U006"
+    ]
+  },
+  {
+    "time_s": 48.75,
+    "frame": "F025",
+    "speech": [
+      "U006"
+    ]
+  },
+  {
+    "time_s": 51.5,
+    "frame": "F026",
+    "speech": [
+      "U006"
+    ]
+  },
+  {
+    "time_s": 54.25,
+    "frame": "F027",
+    "speech": [
+      "U006"
+    ]
+  },
+  {
+    "time_s": 56.25,
+    "frame": "F028",
+    "speech": [
+      "U006",
+      "U007"
+    ]
+  },
+  {
+    "time_s": 57.75,
+    "frame": "F029",
+    "speech": [
+      "U007"
+    ]
+  },
+  {
+    "time_s": 59.5,
+    "frame": "F030",
+    "speech": [
+      "U007"
+    ]
+  },
+  {
+    "time_s": 63.0,
+    "frame": "F031",
+    "speech": [
+      "U008"
+    ]
+  },
+  {
+    "time_s": 64.25,
+    "frame": "F032",
+    "speech": [
+      "U008"
+    ]
+  },
+  {
+    "time_s": 67.5,
+    "frame": "F033",
+    "speech": [
+      "U009"
+    ]
+  },
+  {
+    "time_s": 68.25,
+    "frame": "F034",
+    "speech": [
+      "U009"
+    ]
+  },
+  {
+    "time_s": 70.25,
+    "frame": "F035",
+    "speech": [
+      "U009",
+      "U010"
+    ]
+  },
+  {
+    "time_s": 73.25,
+    "frame": "F036",
+    "speech": [
+      "U010"
+    ]
+  },
+  {
+    "time_s": 74.25,
+    "frame": "F037",
+    "speech": [
+      "U010"
+    ]
+  },
+  {
+    "time_s": 76.25,
+    "frame": "F038",
+    "speech": [
+      "U010"
+    ]
+  },
+  {
+    "time_s": 78.25,
+    "frame": "F039",
+    "speech": [
+      "U010",
+      "U011"
+    ]
+  },
+  {
+    "time_s": 80.25,
+    "frame": "F040",
+    "speech": [
+      "U011"
+    ]
+  },
+  {
+    "time_s": 82.5,
+    "frame": "F041",
+    "speech": [
+      "U011"
+    ]
+  },
+  {
+    "time_s": 83.25,
+    "frame": "F042",
+    "speech": [
+      "U011"
+    ]
+  },
+  {
+    "time_s": 85.5,
+    "frame": "F043",
+    "speech": [
+      "U011"
+    ]
+  },
+  {
+    "time_s": 87.0,
+    "frame": "F044",
+    "speech": [
+      "U011",
+      "U012"
+    ]
+  },
+  {
+    "time_s": 89.5,
+    "frame": "F045",
+    "speech": [
+      "U012"
+    ]
+  },
+  {
+    "time_s": 92.5,
+    "frame": "F046",
+    "speech": [
+      "U012",
+      "U013"
+    ]
+  },
+  {
+    "time_s": 93.75,
+    "frame": "F047",
+    "speech": [
+      "U013"
+    ]
+  },
+  {
+    "time_s": 96.0,
+    "frame": "F048",
+    "speech": [
+      "U013"
+    ]
+  },
+  {
+    "time_s": 98.75,
+    "frame": "F049",
+    "speech": [
+      "U013",
+      "U014"
+    ]
+  },
+  {
+    "time_s": 100.5,
+    "frame": "F050",
+    "speech": [
+      "U014",
+      "U015"
+    ]
+  },
+  {
+    "time_s": 103.25,
+    "frame": "F051",
+    "speech": [
+      "U015"
+    ]
+  },
+  {
+    "time_s": 105.0,
+    "frame": "F052",
+    "speech": [
+      "U015",
+      "U016"
+    ]
+  },
+  {
+    "time_s": 107.5,
+    "frame": "F053",
+    "speech": [
+      "U016"
+    ]
+  },
+  {
+    "time_s": 108.0,
+    "frame": "F054",
+    "speech": [
+      "U016"
+    ]
+  },
+  {
+    "time_s": 110.25,
+    "frame": "F055",
+    "speech": [
+      "U016",
+      "U017"
+    ]
+  },
+  {
+    "time_s": 112.0,
+    "frame": "F056",
+    "speech": [
+      "U017"
+    ]
+  },
+  {
+    "time_s": 114.75,
+    "frame": "F057",
+    "speech": [
+      "U017",
+      "U018"
+    ]
+  },
+  {
+    "time_s": 117.0,
+    "frame": "F058",
+    "speech": [
+      "U018"
+    ]
+  },
+  {
+    "time_s": 120.0,
+    "frame": "F059",
+    "speech": [
+      "U019"
+    ]
+  },
+  {
+    "time_s": 120.25,
+    "frame": "F060",
+    "speech": [
+      "U019"
+    ]
+  },
+  {
+    "time_s": 123.5,
+    "frame": "F061",
+    "speech": [
+      "U020"
+    ]
+  },
+  {
+    "time_s": 125.25,
+    "frame": "F062",
+    "speech": [
+      "U020"
+    ]
+  },
+  {
+    "time_s": 128.0,
+    "frame": "F063",
+    "speech": [
+      "U020"
+    ]
+  },
+  {
+    "time_s": 130.0,
+    "frame": "F064",
+    "speech": [
+      "U020"
+    ]
+  },
+  {
+    "time_s": 132.75,
+    "frame": "F065",
+    "speech": [
+      "U020",
+      "U021"
+    ]
+  },
+  {
+    "time_s": 133.0,
+    "frame": "F066",
+    "speech": [
+      "U020",
+      "U021"
+    ]
+  },
+  {
+    "time_s": 136.25,
+    "frame": "F067",
+    "speech": [
+      "U021"
+    ]
+  },
+  {
+    "time_s": 138.5,
+    "frame": "F068",
+    "speech": [
+      "U021",
+      "U022"
+    ]
+  },
+  {
+    "time_s": 139.25,
+    "frame": "F069",
+    "speech": [
+      "U022"
+    ]
+  },
+  {
+    "time_s": 142.75,
+    "frame": "F070",
+    "speech": [
+      "U022",
+      "U023"
+    ]
+  },
+  {
+    "time_s": 144.75,
+    "frame": "F071",
+    "speech": [
+      "U023"
+    ]
+  },
+  {
+    "time_s": 146.75,
+    "frame": "F072",
+    "speech": [
+      "U023",
+      "U024"
+    ]
+  },
+  {
+    "time_s": 148.75,
+    "frame": "F073",
+    "speech": [
+      "U024"
+    ]
+  },
+  {
+    "time_s": 151.0,
+    "frame": "F074",
+    "speech": [
+      "U024"
+    ]
+  },
+  {
+    "time_s": 154.0,
+    "frame": "F075",
+    "speech": [
+      "U024"
+    ]
+  },
+  {
+    "time_s": 154.25,
+    "frame": "F076",
+    "speech": [
+      "U024"
+    ]
+  }
+]
