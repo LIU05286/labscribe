@@ -149,6 +149,9 @@ class ConsoleStore:
             try:
                 payload = json.loads(path.read_text(encoding="utf-8"))
                 if isinstance(payload, dict):
+                    if (session_dir/"model_calls.jsonl").exists():
+                        from host.assist import totals
+                        payload["usage"] = totals(session_dir)
                     payload["has_final_report"] = (session_dir / "final_report.html").is_file()
                     return payload
                 return None
@@ -270,7 +273,16 @@ class ConsoleStore:
                 raise ConsoleError("draft session not found")
             if existing.get("state") != "draft":
                 raise ConsoleError("only a draft session can be started with session_id")
+                from host.protocol import attachments
+        materials = attachments(payload.get("materials") or {})
+        if materials and report_mode!="atomic_review":
+            raise ConsoleError("附加资料需要选择核对后生成科学报告模式")
         options = PipelineOptions(
+            materials=materials,
+            max_images=int(payload.get("max_images",0)),
+            batch_size=int(payload.get("batch_size",6)),
+            auto_sync=bool(payload.get("auto_sync",False)),
+            recheck_limit=int(payload.get("recheck_limit",4)),
             source=source_str,
             source_b=source_b_str,
             offset_b=offset_b,
@@ -366,13 +378,47 @@ class ConsoleStore:
                 time.sleep(0.05)
         return {"deleted": session_id}
 
-    def save_final_report(self, session_id: str, html_bytes: bytes) -> dict[str, Any]:
+    def review_action(self, sid, action, data):
+        from host.finalize import reviewed, compose, word, validate_sections
+        from host.assist import Meter
+        from .pipeline import _write_json
+        from .report.providers import OpenAICompatibleProvider
+        root = self._session_dir(sid)
+        state = data.get("state")
+        rows = reviewed(root,state)
+        options = PipelineOptions.load(root)
+        if action=="compose":
+            if options.provider=="mock":
+                raise ConsoleError("当前是离线演示。可直接核对与导出，或启动时用 --model 指定本地 Ollama 模型。")
+            base, _, token, _ = self.preferences.resolve_provider(options.provider)
+            if base.rstrip("/")!=options.base_url.rstrip("/"):
+                raise ConsoleError("模型地址发生变化，请核对设置后重试")
+            url,model,key,extra = VideoPipeline(options,api_key=token)._resolve_model_credentials()
+            provider = OpenAICompatibleProvider(base_url=url,model=model,api_key=key,extra_payload=extra)
+            return compose(Meter(provider,root,[model,url,extra]),rows,options.materials,state.get("purpose"))
+        validate_sections(state.get("sections",{}),rows)
+        if action=="word":
+            return word(state,rows,options.materials)
+        partial = any(not r["status"] for r in rows)
+        snapshot = dict(state,events=rows,partial=partial)
+        if action=="save":
+            _write_json(root/"reviewed.json",snapshot)
+            return {"saved":True}
+        if not partial and not any(r["status"]=="ok" for r in rows):
+            raise ConsoleError("正式报告至少需要一条已确认记录")
+        name = "partial_report" if partial else "final_report"
+        result = self.save_final_report(sid,data["html"].encode("utf-8"),name)
+        _write_json(root/(name+".json"),snapshot)
+        _write_json(root/"reviewed.json",snapshot)
+        return result
+
+    def save_final_report(self, session_id: str, html_bytes: bytes, name="final_report") -> dict[str, Any]:
         session_dir = self._session_dir(session_id)
         if not session_dir.is_dir():
             raise ConsoleError("session not found")
         if not html_bytes or len(html_bytes) > 100 * 1024 * 1024:
             raise ConsoleError("最终报告文件为空或超过 100 MiB 上限")
-        target = session_dir / "final_report.html"
+        target = session_dir / (name+".html")
         tmp = session_dir / f"final_report.{threading.get_ident()}.tmp"
         tmp.write_bytes(html_bytes)
         try:
@@ -390,7 +436,7 @@ class ConsoleStore:
                     tmp.unlink()
                 except OSError:
                     pass
-        return {"saved": True, "path": "final_report.html", "size": len(html_bytes)}
+        return {"saved": True, "path": target.name, "size": len(html_bytes)}
 
     def fetch_provider_models(self, payload: dict[str, Any]) -> dict[str, Any]:
         pid = str(payload.get("provider") or "").strip()
@@ -559,13 +605,13 @@ class ConsoleHandler(BaseHTTPRequestHandler):
         if self.client_address[0] not in {"127.0.0.1", "::1"}:
             raise ConsoleError("settings and shutdown are available only on this computer")
 
-    def _payload(self) -> dict[str, Any]:
+    def _payload(self, limit=1024*1024) -> dict[str, Any]:
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError as exc:
             raise ConsoleError("invalid Content-Length") from exc
-        if length <= 0 or length > 1024 * 1024:
-            raise ConsoleError("request body must be between 1 byte and 1 MiB")
+        if length <= 0 or length > limit:
+            raise ConsoleError("请求为空或超出大小限制")
         try:
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -664,7 +710,7 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 self._json(self.server.store.create_draft(body), 201)
                 return
             if path == "/api/sessions":
-                result = self.server.store.create(self._payload())
+                result = self.server.store.create(self._payload(48*1024**2))
                 self._json(result, 202)
                 return
             match = RETRY_ROUTE.fullmatch(path)
@@ -672,9 +718,23 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 result = self.server.store.retry(match.group(1))
                 self._json(result, 202)
                 return
+            action = re.fullmatch(r"/api/sessions/([A-Za-z0-9_-]+)/(compose|word|save|publish)",path)
+            if action:
+                self._require_loopback()
+                try:
+                    value = self.server.store.review_action(*action.groups(),self._payload(110*1024**2))
+                except (RuntimeError,ImportError,KeyError,TypeError,OSError) as exc:
+                    raise ConsoleError(str(exc)) from exc
+                if isinstance(value,bytes):
+                    self._send(200,value,"application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+                else:
+                    self._json(value)
+                return
             match = FINAL_REPORT_ROUTE.fullmatch(path)
             if match:
                 self._require_loopback()
+                if (self.server.store._session_dir(match.group(1))/"draft.id").exists():
+                    raise ConsoleError("新版核对页请使用带状态的导出")
                 try:
                     length = int(self.headers.get("Content-Length", "0"))
                 except ValueError as exc:

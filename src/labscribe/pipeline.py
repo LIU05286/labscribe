@@ -142,7 +142,10 @@ class PipelineOptions:
     whisper_model: str = "small"
     language: str = "zh"
     duration: float = 0.0
-    max_images: int = 26
+    max_images: int = 0
+    auto_sync: bool = False
+    recheck_limit: int = 4
+    materials: dict | None = None
     image_detail: str = "high"
 
     def validate(self) -> None:
@@ -184,8 +187,8 @@ class PipelineOptions:
             raise ValueError("offset_b must be finite")
         if not math.isfinite(self.tolerance) or self.tolerance < 0:
             raise ValueError("tolerance must be >= 0")
-        if self.max_images < 1:
-            raise ValueError("max_images must be >= 1")
+        if self.max_images < 0 or not 0 <= self.recheck_limit <= 30:
+            raise ValueError("图片预算不能为负，复查数量应在 0 到 30 之间")
         if self.duration < 0:
             raise ValueError("duration must be >= 0")
         if self.image_detail not in {"low", "high", "auto"}:
@@ -572,16 +575,15 @@ class VideoPipeline:
 
     def _stage_atomic_dir(self, source_dir: Path, timeline: Timeline, staging_name: str, label: str) -> Path:
         total_frames = len(timeline.frames)
-        if total_frames <= self.options.max_images:
+        selected = select_scientific_frames(timeline, self.options.max_images)
+        if len(selected)==total_frames:
             self._log(
                 f"atomic review {label}: using all {total_frames} frames "
                 f"(batch_size={self.options.batch_size})"
             )
             return source_dir
-        selected = select_scientific_frames(timeline, self.options.max_images)
         work_dir = self.session_dir / staging_name
-        if work_dir.exists():
-            shutil.rmtree(work_dir)
+        # Keep completed inference batches when resuming the report stage.
         work_dir.mkdir(parents=True, exist_ok=True)
         for frame in selected:
             for rel in (frame.path, *frame.rois):
@@ -623,12 +625,25 @@ class VideoPipeline:
             f"atomic review report: model={model}, base_url={base_url}"
             + (f", dual=True (offset_b={self.options.offset_b}s, tolerance={self.options.tolerance}s)" if work_dir_b else "")
         )
+        offset = self.options.offset_b
+        videos = {k:resolve_project_path(v) for k,v in
+                  (("A",self.options.source),("B",self.options.source_b)) if v}
+        if work_dir_b and self.options.auto_sync:
+            from host.assist import offset_from_audio
+            try:
+                offset, peak = offset_from_audio(videos["A"], videos["B"])
+                self._log(f"audio sync B {offset}s, correlation {peak}")
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                self._log(f"自动同步失败，沿用手动偏移 {offset}s，请复核。{exc}")
         build_atomic_report(
             work_dir_a,
             model=model,
             base_url=base_url,
             camera_b=work_dir_b,
-            offset_b=self.options.offset_b,
+            offset_b=offset,
+            materials=self.options.materials,
+            videos=videos,
+            recheck_limit=self.options.recheck_limit,
             tolerance=self.options.tolerance,
             output=self.session_dir if work_dir_b else None,
             batch_size=self.options.batch_size,
@@ -637,7 +652,7 @@ class VideoPipeline:
         )
         if work_dir_a != self.session_dir and not work_dir_b:
             for name in (
-                "draft_report.html",
+                "draft_report.html", "draft.id", "model_calls.jsonl", "recheck.json",
                 "report.md",
                 "lab_note.json",
                 "review.json",
@@ -652,6 +667,10 @@ class VideoPipeline:
                 src = work_dir_a / name
                 if src.is_file():
                     shutil.copy2(src, self.session_dir / name)
+            if (work_dir_a/"recheck").exists():
+                shutil.copytree(work_dir_a/"recheck",self.session_dir/"recheck",dirs_exist_ok=True)
+        from host.assist import totals
+        self._log(f"模型使用统计 {totals(self.session_dir)}")
         self._log(f"atomic review draft: {self.session_dir / 'draft_report.html'}")
 
     def _report(self) -> None:
@@ -822,6 +841,12 @@ class VideoPipeline:
             self._set_stage(name, "running")
             self._log(f"stage started: {name}")
             try:
+                if name=="capture" and self.options.provider!="mock":
+                    from host.assist import vision_probe
+                    url,model,token,extra = self._resolve_model_credentials()
+                    vision_probe(OpenAICompatibleProvider(base_url=url,model=model,
+                                                         api_key=token,extra_payload=extra))
+                    self._log("视觉自检通过")
                 actions[name]()
             except Exception as exc:
                 self._set_stage(name, "failed", error=str(exc))

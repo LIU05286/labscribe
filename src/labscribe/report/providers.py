@@ -36,6 +36,7 @@ class OpenAICompatibleProvider:
         return f"{self.base_url}/chat/completions"
 
     def complete(self, messages: list[dict[str, Any]]) -> str:
+        self.last_usage = None
         payload: dict[str, Any] = {
             "model": self.model,
             "messages": messages,

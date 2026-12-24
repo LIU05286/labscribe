@@ -33,23 +33,27 @@ def pairs(a, b, tolerance, provider):
         return
 
     def brief(row):
-        return {k: row[k] for k in ("subject", "value", "text", "times")}
+        return {k: row[k] for k in ("subject", "value", "text", "times", "kind", "score")}
 
     for pos in range(0, len(candidates), 20):
         data = [{"a": i, "b": j, "left": brief(a[i]), "right": brief(b[j])}
                 for _, i, j in candidates[pos:pos + 20]]
-        response = request_json(provider, MATCH, json.dumps(data, ensure_ascii=False))
-        if not isinstance(response, dict) or not isinstance(response.get("matches"), list):
-            raise ValueError("invalid match response")
-        for pair in response["matches"]:
-            if not isinstance(pair, dict):
-                raise ValueError("invalid pair")
-            i, j, relation = (pair.get(k) for k in ("a", "b", "relation"))
-            if (type(i) is not int or type(j) is not int
-                    or not any(p["a"] == i and p["b"] == j for p in data)
-                    or relation not in ("same", "conflict", "uncertain")):
-                raise ValueError("invalid match or out of time window")
-            yield i, j, relation
+        def match():
+            result = []
+            response = request_json(provider, MATCH, json.dumps(data, ensure_ascii=False))
+            if not isinstance(response, dict) or not isinstance(response.get("matches"), list):
+                raise ValueError("invalid match response")
+            for pair in response["matches"]:
+                if not isinstance(pair, dict):
+                    raise ValueError("invalid pair")
+                i, j, relation = (pair.get(k) for k in ("a", "b", "relation"))
+                if (type(i) is not int or type(j) is not int
+                        or not any(p["a"] == i and p["b"] == j for p in data)
+                        or relation not in ("same", "conflict", "uncertain")):
+                    raise ValueError("invalid match or out of time window")
+                result.append((i,j,relation))
+            return result
+        yield from (provider.validated([MATCH,data],match) if hasattr(provider,"validated") else match())
 
 
 def combine(views, relation):

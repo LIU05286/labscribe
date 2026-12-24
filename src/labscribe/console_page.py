@@ -337,7 +337,20 @@ dialog#settings-dialog::backdrop{background:rgba(0,0,0,.6)}
             <div class="field"><label for="operator">操作者</label><input id="operator" value="local" maxlength="80"></div>
             <div class="field"><label for="provider">报告后端（模型商）</label><select id="provider"></select></div>
             <div class="field"><label for="run-model">使用模型</label><select id="run-model"></select></div>
-            <div class="field full"><label for="report-mode">报告模式</label><select id="report-mode"><option value="scientific">标准科学报告（单次生成 Markdown + 只读核验）</option><option value="atomic_review">原子事实与交互核验（逐条评分 + 批量核对导出，双机位必选）</option></select></div>
+            <div class="field full"><label for="report-mode">报告模式</label><select id="report-mode"><option value="scientific">标准科学报告（单次生成 Markdown + 只读核验）</option><option value="atomic_review">核对后生成科学报告（双机位、逐条评分、Word）</option></select></div>
+            <div class="field"><label>每路画面预算</label><input type="number" id="budget" min="0" value="0"><span class="hint">0 按时长自动选择，标记画面始终保留。局部图及补帧另计。</span></div>
+            <div class="field"><label>每批图片数</label><input type="number" id="batch" min="1" max="32" value="6"></div>
+            <div class="field"><label>每路最多复查几项</label><input type="number" id="again" min="0" max="30" value="4"><span class="hint">仅核对模式可用，每项最多两轮，0 关闭。</span></div>
+            <div class="field"><label class="check"><input type="checkbox" id="sync">双机位自动音频对时</label><span class="hint">无公共声音时使用手动偏移。</span></div>
+            <details class="field full"><summary>补充资料（选填）</summary>
+              <p class="hint">使用资料将切换至核对模式。生成科学章节时，文字会发给选定模型。每份最多 8 MiB，读取前 16000 字。仪器数据只在本机绘图。</p>
+              <div class="form-grid">
+              <label>参考规程<input type="file" id="protocol" accept=".pdf,.txt,.md,.docx"></label>
+              <label>背景文献<input type="file" id="background" accept=".pdf,.txt,.md,.docx"></label>
+              <label>仪器数据（首行标题，前两列数值）<input type="file" id="instrument" accept=".csv,.xlsx"></label>
+              <label>模板文字与风格<input type="file" id="template" accept=".pdf,.txt,.md,.docx"></label>
+              <label>实验者备注<input id="notes" maxlength="4000"></label></div>
+            </details>
           </div>
 
           <div class="actions">
@@ -913,6 +926,10 @@ function renderDetail(status){
   [status.session_id,modeLabels[status.capture_mode]||status.capture_mode,status.dual_camera?'双机位':'',status.provider,status.model,status.report_mode].filter(Boolean).forEach(text=>{
     const span=document.createElement('span');span.textContent=text;meta.appendChild(span);
   });
+  if(status.usage){
+    const u=status.usage,span=document.createElement('span');
+    span.textContent='调用 '+u.calls+' 次 · 失败 '+u.failed+' 次 · '+u.seconds+' 秒 · '+(u.tokens==null?'Token 未返回':u.tokens+' tokens（'+u.reported+' 次有统计）');meta.appendChild(span);
+  }
   const stages=$('stages');stages.replaceChildren();
   Object.entries(stageNames).forEach(([key,label])=>{
     const data=(status.stages&&status.stages[key])||{status:'pending'};
@@ -925,6 +942,7 @@ function renderDetail(status){
   $('error').textContent=status.error||'';
   const reviewReady=setupLink(status.session_id,'review.html','review-link','review');
   const finalBtn=$('final-report-btn');
+  if(status.report_mode!=='atomic_review')finalBtn.style.display='none';else finalBtn.style.display='';
   finalBtn.classList.toggle('hidden',!reviewReady&&!status.has_final_report);
   finalBtn.disabled=!status.has_final_report;
   finalBtn.className=(status.has_final_report?'success-btn':'secondary')+(!reviewReady&&!status.has_final_report?' hidden':'');
@@ -1003,6 +1021,21 @@ async function refresh(){
   }catch(error){notify(error.message,true);}finally{refreshing=false;}
 }
 
+const roles=['protocol','background','instrument','template'];
+for(const id of [...roles,'notes'])$(id).onchange=()=>{$('report-mode').value='atomic_review'};
+async function materials(){
+ const out={notes:$('notes').value};
+ for(const role of roles){
+   const file=$(role).files[0];if(!file)continue;
+   if(file.size>8*1024*1024)throw Error('单个附件最大 8 MiB');
+   const data=await new Promise((resolve,reject)=>{
+     const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);
+     reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file);
+   });
+   out[role]={name:file.name,data};
+ }
+ return out;
+}
 $('run-form').onsubmit=async event=>{
   event.preventDefault();$('start').disabled=true;
   try{
@@ -1011,6 +1044,9 @@ $('run-form').onsubmit=async event=>{
       operator:$('operator').value,
       provider:$('provider').value,
       model:$('run-model').value,
+      max_images:Number($('budget').value),batch_size:Number($('batch').value),
+      auto_sync:$('sync').checked,recheck_limit:Number($('again').value),
+      materials:await materials(),
       report_mode:$('report-mode').value
     };
     if(draftId)payload.session_id=draftId;
@@ -1038,6 +1074,7 @@ $('run-form').onsubmit=async event=>{
     const result=await api('/api/sessions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     viewMode='detail';
     current=result.session_id;
+    for(const id of [...roles,'notes'])$(id).value='';
     showDetailView();
     location.hash='#session='+encodeURIComponent(current);
     notify(inputMode==='rdk'?'已向 RDK 发送实时采集任务。':'实验 Session 已创建，流水线开始运行。');

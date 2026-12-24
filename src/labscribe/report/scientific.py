@@ -58,23 +58,27 @@ B. 【旁白转写】操作者的讲解，由语音识别得到，带起止时�
 
 
 def select_scientific_frames(timeline: Timeline, limit: int) -> tuple[FrameRecord, ...]:
-    """Select representative frames uniformly while preserving chronological order."""
-    if limit < 1:
-        raise ValueError("scientific frame limit must be >= 1")
-    ordered = tuple(sorted(timeline.frames, key=lambda frame: frame.timestamp_s))
-    if len(ordered) <= limit:
-        return ordered
-    if limit == 1:
-        return (ordered[len(ordered) // 2],)
-    step = (len(ordered) - 1) / (limit - 1)
-    selected: list[FrameRecord] = []
-    seen: set[str] = set()
-    for index in range(limit):
-        frame = ordered[round(index * step)]
-        if frame.path not in seen:
-            selected.append(frame)
-            seen.add(frame.path)
-    return tuple(selected)
+    """Protect explicit markers, then spread remaining samples over time."""
+    import math
+    if limit < 0:
+        raise ValueError("negative image budget")
+    frames = sorted(timeline.frames, key=lambda f: f.timestamp_s)
+    if not frames:
+        return ()
+    if not limit:
+        limit = max(26, math.ceil((frames[-1].timestamp_s-frames[0].timestamp_s)/2)+1)
+    if len(frames) <= limit:
+        return tuple(frames)
+    chosen = {i for i,f in enumerate(frames) if f.critical or f.capture_reason=="anchor"}
+    # The budget is soft when required frames alone exceed it.
+    available = limit-len(chosen)
+    if available > 0:
+        pool = [i for i in range(len(frames)) if i not in chosen]
+        for n in range(available):
+            bucket = pool[n*len(pool)//available:(n+1)*len(pool)//available]
+            chosen.add(max(bucket, key=lambda i: (bool(frames[i].rois),
+                       frames[i].motion,frames[i].sharpness)))
+    return tuple(frames[i] for i in sorted(chosen))
 
 
 def render_transcript(timeline: Timeline) -> str:

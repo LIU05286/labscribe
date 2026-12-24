@@ -22,6 +22,7 @@ def render(out, meta, info, events, indexes, roots):
             sources[ref] = row
     data = dict(meta=meta, info=info, events=events, sources=sources, labels=LABELS)
     data["id"] = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+    (out/"draft.id").write_text(data["id"],encoding="utf-8")
     template = Path(__file__).with_name("review.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c")
     (out / "draft_report.html").write_text(template.replace("__DATA__", payload), encoding="utf-8")

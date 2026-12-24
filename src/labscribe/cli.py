@@ -451,7 +451,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--whisper-model", default="small")
     run_parser.add_argument("--language", default="zh")
     run_parser.add_argument("--duration", type=float, default=0.0)
-    run_parser.add_argument("--max-images", type=int, default=26)
+    run_parser.add_argument("--max-images", type=int, default=0)
     run_parser.add_argument("--image-detail", choices=["low", "high", "auto"], default="high")
     run_parser.set_defaults(handler=cmd_run)
 
@@ -477,7 +477,7 @@ def main(argv: list[str] | None = None) -> int:
     configure_runtime()
     _load_dotenv(ROOT / ".env")
     try:
-        if getattr(args, "max_images", 1) < 1:
+        if getattr(args, "max_images", 1) < (0 if hasattr(args,"capture_mode") else 1):
             raise ValueError("--max-images must be >= 1")
         return int(args.handler(args))
     except (ConfigError, ContractError, ValueError, RuntimeError, OSError) as exc:

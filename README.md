@@ -1,5 +1,7 @@
 # LabScribe
 
+本地 C 部分改版请先看 [修改摘要与启动说明](EDIT_SUMMARY.md)。额外依赖见 requirements-review.txt。可用 python review_demo.py 打开更新后的核对页。
+
 LabScribe Windows x64 工作目录（源码、配置、文档与阶段交付物）。
 
 > **说明**：受 GitHub 单文件 100 MB 限制及隐私保护要求，本仓库**未上传**大体积运行环境、模型权重、示例视频以及本地用户数据（见 `.gitignore`）。除本地视频与用户数据外，其余所有依赖均可通过下文方式直接下载，无需手动编译。完整版本清单与校验信息记录在 [`portable-manifest.json`](portable-manifest.json) 中。
