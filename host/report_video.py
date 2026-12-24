@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from labscribe.report import OpenAICompatibleProvider
-from .confidence import score, diagnostics, quality
+from .confidence import score, diagnostics, quality, strength
 from .assist import Meter, recheck
 from .evidence_fusion import fuse
 from .lab_note import prepare, save_note, write_json
@@ -22,7 +22,7 @@ from .review_html import render
 def build_report(root: Path, *, observations=None, model=None, base_url=None, reference=None,
                  camera_b=None, observations_b=None, offset_b=0.0, tolerance=2.0,
                  output=None, simulation=False, batch_size=6, extra_payload=None, api_key=None,
-                 videos=None, recheck_limit=0, materials=None):
+                 videos=None, recheck_limit=0, materials=None, legacy=False):
     root = root.resolve()
     if not math.isfinite(offset_b) or not math.isfinite(tolerance) or tolerance < 0 or batch_size < 1:
         raise ValueError("invalid offset, tolerance or batch size")
@@ -52,14 +52,15 @@ def build_report(root: Path, *, observations=None, model=None, base_url=None, re
         source = observations if cam == "A" else observations_b
         rows = (validate_observations(json.loads(source.read_text(encoding="utf-8")), evidence)
                 if source else extract(path, evidence, provider, context(reference), batch_size))
+        if not legacy:
+            for pic in evidence.values():
+                if pic["type"]=="image":
+                    pic["quality"] = quality(path/pic["path"])
         if provider and recheck_limit and videos and videos.get(cam):
             original_times = [[evidence[k]["start_s"] for k in (r["frames"].keys() or r["evidence"])] for r in rows]
             recheck(path,videos[cam],rows,evidence,provider,recheck_limit)
             write_json(path/"evidence_index.json",evidence)
-        if provider:
-            for pic in evidence.values():
-                if pic["type"]=="image":
-                    pic["quality"] = quality(path/pic["path"])
+
         write_json(out / f"extracted_{cam}.json", {"observations": rows})
         groups[cam] = []
         for row_num,row in enumerate(rows):
@@ -69,7 +70,10 @@ def build_report(root: Path, *, observations=None, model=None, base_url=None, re
             if provider and recheck_limit and videos and videos.get(cam):
                 times = [t+(offset_b if cam=="B" else 0) for t in original_times[row_num]]
             graded = dict(score(row, evidence), times=times)
-            if provider:
+            if not legacy:
+                graded.update(strength(graded,evidence))
+                if graded["index"] is not None and graded["index"]<70 and not graded["review"]:
+                    graded["review"]="综合证据分偏低，请核对原始记录。"
                 graded["diagnostics"] = diagnostics(graded,evidence)
                 if any(q["brightness"]<25 or q["brightness"]>235 or q["edge_std"]<5
                        for q in graded["diagnostics"]["quality"] if q):
@@ -90,7 +94,7 @@ def build_report(root: Path, *, observations=None, model=None, base_url=None, re
         questions = [{"question": r["review"], "evidence": r["evidence"]} for r in note if r["review"]]
         markdown(root, primary, indexes["A"], note, questions)
     if materials:
-        info["materials"] = {k:({a:b for a,b in v.items() if a!="text"})
+        info["materials"] = {k:({a:b for a,b in v.items() if a not in ("text","pages")})
                              for k,v in materials.items() if isinstance(v,dict)}
     render(out, meta, info, events, indexes, roots)
     calls = out / "model_calls.jsonl"

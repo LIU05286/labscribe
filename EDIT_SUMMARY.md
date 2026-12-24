@@ -1,6 +1,6 @@
 # LabScribe C 部分修改摘要
 
-基于 LIU05286/labscribe 的 main 提交 28b029b787858f2de2998a018a046f9edf0cb656。本次更新包含源码，保留原快速科学报告和旧样例。尚未重新构建 Windows 便携程序。
+本轮新增[流程图、综合评分、目标补帧、逐句核验和分段评测](WORKFLOW.md)。本次更新包含源码，保留原快速科学报告和旧样例。尚未重新构建 Windows 便携程序。
 
 ## 先体验
 
@@ -35,7 +35,7 @@ macOS 或 Linux 用 PYTHONPATH=src:. python3 -m labscribe.desktop。选择支持
 | host/assist.py、host/report_video.py | 对疑点或低支持记录按时间顺序每路默认复查最多 4 项。首先取前后 0.5 秒，仍缺直接支持时再取前后 2 秒。每轮最多两张原图和一张变化最大区域的裁剪图。裁剪不是手部检测，镜头移动可能影响结果。无可读原视频时无法补帧。 |
 | host/confidence.py、host/evidence_fusion.py | 保留 0、1、2 三级支持度和每机位最高分，补充亮度、边缘变化、直接画面数量、时间点、口述与前后画面一致性。评分用于核对排序和提示，未经概率校准。模型可能未提供一致性。冲突双方保留，补帧不会改变原事件匹配时间。 |
 | host/assist.py、src/labscribe/pipeline.py | 上传双视频时可用音频包络互相关估计 B 的固定偏移。使用开头最多 180 秒，搜索范围上限 30 秒且不超过短录音的三分之一。声音不明确时沿用手动值并记日志。不能校正长时间的时钟漂移。两路共用 A 的语音。 |
-| host/protocol.py、控制台 | 规程、背景、模板可用 TXT、MD、可提取文字的 PDF 或 DOCX 正文。每份上限 8 MiB，文字最多取前 16000 字。模板只指导写作风格，不复刻版式。扫描件需另做 OCR。备注最多 4000 字。 |
+| host/protocol.py、控制台 | 规程、背景、模板可用 TXT、MD、可提取文字的 PDF 或 DOCX 正文。每份上限 8 MiB，规程和模板最多取前 16000 字，背景全文检索。模板只指导写作风格，不复刻版式。扫描件需另做 OCR。备注最多 4000 字。 |
 | host/finalize.py、host/review.html | 仅从已确认正文撰写摘要、目的与原理、过程、分析、误差、规程对照、结论，证据不足可缺章。检查事件引用和数字、常见单位是否有出处，不能保证推论正确。手写目的和结论由用户负责。 |
 | src/labscribe/console.py、console_page.py | 控制台可保存 reviewed.json，导出 Word、HTML 和打印 PDF。未处理项只进入 partial_report，全部处理并确认至少一条事实后才能形成 final_report。保留疑点另列。服务端保存 JSON 与 HTML，Word 下载到浏览器。 |
 | 仪器图表 | CSV 须为 UTF-8，XLSX 取活动工作表。首行标题，其后最多 2000 行，取前两列有限数字，原行顺序绘制折线。HTML、Word 中单列附件，不作为模型已核实的实验结果。 |
@@ -44,7 +44,7 @@ macOS 或 Linux 用 PYTHONPATH=src:. python3 -m labscribe.desktop。选择支持
 
 ## 验证记录
 
-- 安装额外依赖后运行 python -B replay.py，47 项测试通过。复跑对比单机位与模拟双路的 lab_note.json、review.json、report.meta.json。
+- 安装额外依赖后运行 python -B replay.py，50 项测试通过。复跑对比单机位与模拟双路的 lab_note.json、review.json、report.meta.json。
 - 历史 76 帧样例的 8 个短动作窗口，原默认 26 帧覆盖 1 个，新版限制 26 帧覆盖 2 个，自动保留 76 帧覆盖 8 个。三者均为同一已标注样例的二次选帧测试。原始抽帧仍可能漏动作。
 - 从原视频截取带 1.24 秒偏移的音轨，交换输入分别测得 +1.24 秒和 -1.24 秒。82.50 秒器材疑点用 FFmpeg 实际提取四张邻帧和两张局部图。模型判断由测试替身提供。
 - Chromium 核对流程测试覆盖 JSON 保存、部分报告、模拟 AI 章节、正式报告、仪器图和 DOCX 下载。真实 PDF 文本读取及测试表格解析通过。
@@ -56,6 +56,6 @@ macOS 或 Linux 用 PYTHONPATH=src:. python3 -m labscribe.desktop。选择支持
 
 ## 数据与合并
 
-核对稿含原图和转写。配置、缓存、reviewed.json 及最终文件中可能有实验资料，请限制分享范围。启用外部模型会发送相应画面和转写，点击撰写时会发送确认后的正文、目的与文字参考资料。仪器表只在本地绘图。建议优先使用团队本地服务。
+核对稿含原图和转写。配置、缓存、reviewed.json 及最终文件中可能有实验资料，请限制分享范围。启用外部模型会发送相应画面和转写，点击撰写时会发送确认后的正文、目的与文字参考资料，复核会再次发送引用的图文。仪器表只在本地绘图。建议优先使用团队本地服务。
 
 同一基线可在干净分支先运行 git apply --check LabScribe-C-next.patch，确认无冲突后再运行 git apply LabScribe-C-next.patch。ZIP 是完整源码快照，补丁和 ZIP 二选一。历史样例和文档保留，新增说明以本文件为准。

@@ -59,7 +59,7 @@ def pairs(a, b, tolerance, provider):
 def combine(views, relation):
     records = list(views.values())
     questions = list(dict.fromkeys(r["review"] for r in records if r["review"]))
-    best = max(records, key=lambda r: -1 if r["score"] is None else r["score"])
+    best = max(records,key=lambda r: r.get("index",r["score"]) or 0)
     if len(records) == 2:
         x, y = records
         if (relation == "same" and x["kind"] in ("equipment", "material")
@@ -86,6 +86,14 @@ def combine(views, relation):
         text = ""
     measurement = ({"number": best["number"], "unit": best["unit"]}
                    if best["kind"] == "measurement" and text else {})
+    if "index" in best:
+        index=best["index"]
+        if relation in ("conflict","uncertain"):
+            index=None
+        elif relation=="same" and all(r["index"] is not None for r in records):
+            low=min(r["index"] for r in records)
+            index=round(index+(100-index)*low/500)
+        measurement["combined_index"]=index
     return {**measurement, "kind": best["kind"], "subject": best["subject"], "text": text,
             "start_s": min(t for r in records for t in r["times"]),
             "relation": relation, "views": views, "review": " ".join(questions),

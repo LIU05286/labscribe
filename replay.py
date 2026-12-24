@@ -32,9 +32,9 @@ if __name__ == '__main__':
             if dual:
                 build_report(a, observations=sample/'A/observations.json', camera_b=b,
                              observations_b=sample/'B/observations.json', simulation=True,
-                             tolerance=3, output=out)
+                             tolerance=3, output=out, legacy=True)
             else:
-                build_report(a, observations=sample/'observations.json', output=out)
+                build_report(a, observations=sample/'observations.json', output=out, legacy=True)
             for name in ['lab_note.json','review.json','report.meta.json']:
                 if json.loads((sample/name).read_bytes()) != json.loads((out/name).read_bytes()):
                     raise RuntimeError('Replay differs: '+name)

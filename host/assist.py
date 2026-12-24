@@ -98,7 +98,7 @@ def recheck(path, video, rows, evidence, provider, limit):
     """Use nearby frames for the same claim. Keep initial text and review flags."""
     from labscribe.report import load_image_data_url
     from .observation_extractor import request_json
-    from .confidence import score
+    from .confidence import score,strength,quality
     from PIL import Image, ImageChops
     log = []
     directory = path / "recheck"
@@ -106,7 +106,7 @@ def recheck(path, video, rows, evidence, provider, limit):
     for i, row in enumerate(rows):
         if len(log) >= limit:
             break
-        if score(row, evidence)["score"] == 2 and not row["review"]:
+        if (strength(score(row,evidence),evidence)["index"] or 0)>=70 and not row["review"]:
             continue
         origin = next((k for k,v in row["frames"].items() if v["support"]=="partial"),
                       next(iter(row["frames"]),row["evidence"][0]))
@@ -137,8 +137,24 @@ def recheck(path, video, rows, evidence, provider, limit):
                                      key=diff.getpixel)
                         w,h = second.size
                         x,y = min(w//2,max(0,(cx-2)*w//8)), min(h//2,max(0,(cy-2)*h//8))
+                        # Locate the actual item on this frame before falling back to motion.
+                        prompt='定位所给事实需要核实的器材、刻度或操作区域。返回 {"box":[左,上,右,下]}，用 0 到 1 相对坐标。看不清返回 {"box":null}。'
+                        content=[{"type":"text","text":row["text"]+" "+row["review"]},
+                                 {"type":"image_url","image_url":{"url":load_image_data_url(frame)}}]
+                        try:
+                            reply=provider.validated([prompt,content],lambda:request_json(provider,prompt,content))
+                            box=reply.get("box") if isinstance(reply,dict) else None
+                        except (ValueError,RuntimeError,TimeoutError):
+                            box=None
+                        area=(x,y,x+w//2,y+h//2)
+                        if (isinstance(box,list) and len(box)==4 and
+                            all(type(v) in (float,int) and 0<=v<=1 for v in box)
+                            and box[2]>box[0] and box[3]>box[1]):
+                            area=(max(0,int(w*(box[0]-.05))),max(0,int(h*(box[1]-.05))),
+                                  min(w,int(w*(box[2]+.05))),min(h,int(h*(box[3]+.05))))
+                            item.setdefault("target_boxes",[]).append(area)
                         crop = directory / (key+"R.jpg")
-                        second.crop((x,y,x+w//2,y+h//2)).save(crop,quality=94)
+                        second.crop(area).save(crop,quality=94)
                         candidates[key+"R"] = dict(candidates[key],parent=key,
                                                     path=crop.relative_to(path).as_posix())
                         pictures.append((key+"R",crop))
@@ -160,12 +176,14 @@ def recheck(path, video, rows, evidence, provider, limit):
                         raise ValueError("补帧判断格式错误")
                     return reply
                 result = provider.validated([prompt,content],assess)
+                for k,f in pictures:
+                    candidates[k]["quality"]=quality(f)
                 evidence.update(candidates)
                 row["frames"].update(result)
                 row["evidence"].extend(result)
                 item["added"].extend(result)
                 row["review"] = (row["review"]+" 已补帧，需核对新增证据。").strip() if turn==0 else row["review"]
-                if any(v["support"]=="direct" for v in result.values()):
+                if (strength(score(row,evidence),evidence)["index"] or 0)>=70:
                     break
             except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
                 item["failure"] = type(exc).__name__

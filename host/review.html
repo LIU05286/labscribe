@@ -169,7 +169,7 @@ summary{cursor:pointer;font-weight:600;color:var(--ink)}
 <div class="subbar"><div class="subbar-in"><div>LABSCRIBE<span class="sep">›</span><b style="color:var(--ink)">交互式证据核验</b></div><div class="red">ATOMIC FACT REVIEW</div></div></div>
 <main><div class="bar hero-head"><div><div class="kicker">EXPERIMENTAL RECORD · 人工核验</div><h1 id="title"></h1><div class="muted" id="meta"></div></div><div id="progress"></div></div>
 <div class="layout"><aside><nav id="filters"></nav><div id="bulk" class="bulk"></div><div id="list"></div>
-<div class="legend">画面可信度取该项最高分<br>2 直接可见　1 部分支持　0 无法辨认<br>分数表示证据强弱，不代表正确概率。<div id="saved"></div></div>
+<div class="legend">画面等级取最高值。综合证据分 0 至 100，冲突时不计分。<br>2 直接可见　1 部分支持　0 无法辨认<br>分数表示证据强弱，不代表正确概率。<div id="saved"></div></div>
 </aside><article id="detail"></article></div></main>
 <dialog id="modal"><div class="bar"><b id="heading"></b><button id="closeBtn">关闭</button></div><div id="body"></div></dialog>
 <script>
@@ -182,7 +182,7 @@ const statuses={ok:'已确认',hold:'保留疑点',drop:'已排除'};
 const source=D.info.simulation?'模拟双路 · 同一视频错时取帧':cams.length===2?'双机位':'单机位 · 未接入 B';
 const tag=(txt,cl='')=>'<span class="tag '+cl+'">'+esc(txt)+'</span>';
 const grade=(cam,r)=>tag(cam+' '+(!r?'无匹配':r.score==null?(Object.keys(r.frames).length?'未评分':'仅语音'):r.score+'/2'),'s'+r?.score);
-const grades=e=>cams.map(c=>grade(c,e.views[c])).join(' ');
+const grades=e=>cams.map(c=>grade(c,e.views[c])).join(' ')+(e.combined_index!=null?tag('综合 '+e.combined_index):'');
 const warn=e=>['conflict','uncertain'].includes(e.relation)?'bad':'warn';
 let state={id:D.id,rows:E.map(e=>({text:e.text,status:'',note:''})),title:D.meta.title,author:D.meta.operator||'',purpose:'',result:''};
 let current=0,filter=0;
@@ -231,7 +231,7 @@ function view(e,c,selected){
  const d=r.diagnostics,q=frame?.quality;
  const agreement=k=>({same:'一致',conflict:'矛盾',unknown:'待判断'}[r[k]||'unknown']);
  const diag=d?'<small>直接画面 '+d.direct+' · 时间点 '+d.times+' · 口述 '+d.speech+' 段 · 图文'+agreement('speech_relation')+' · 前后'+agreement('temporal_relation')+(q?' · 亮度 '+q.brightness+' · 边缘离散度 '+q.edge_std:'')+'</small>':'';
- return prefix+photo+'<br>'+diag+'<p>'+esc(r.text)+(r.kind==='measurement'?' · '+r.number+' '+esc(r.unit):'')+'</p>'+(speech.length?'<div class="quote"><small>语音转写 · 可能有误</small>'+speech.map(([f,s])=>'<div><time>'+f+' '+time(s.start_s)+'</time>　'+esc(s.text)+'</div>').join('')+'</div>':'')+'</section>'
+ return prefix+photo+(r.index!=null?'<div>证据分 '+r.index+' / 100</div><small>'+Object.entries(r.factors).map(([k,v])=>({quality:'质量',visual:'视觉',repeat:'多帧',speech:'口述',temporal:'前后'}[k]+' '+v)).join(' · ')+'</small>':'')+'<br>'+diag+'<p>'+esc(r.text)+(r.kind==='measurement'?' · '+r.number+' '+esc(r.unit):'')+'</p>'+(speech.length?'<div class="quote"><small>语音转写 · 可能有误</small>'+speech.map(([f,s])=>'<div><time>'+f+' '+time(s.start_s)+'</time>　'+esc(s.text)+'</div>').join('')+'</div>':'')+'</section>'
 }
 function draw(){
  list();
@@ -340,6 +340,8 @@ function additions(){
  let html='';
  for(const [title,v] of Object.entries(state.sections||{})){
    html+='<h2>'+esc(title)+'</h2><p>'+esc(v.text)+'</p><small>依据　'+esc(v.refs.join(' · '))+'</small>'
+   for(const item of v.comparison||[])html+='<p>'+esc(item)+'</p>';
+   for(const item of v.sources||[])html+='<details><summary>'+esc(item.source)+'</summary>'+esc(item.excerpt)+'</details>';
  }
  const data=D.info.materials?.instrument;
  if(!data)return html;
@@ -364,7 +366,7 @@ function preview(final){
    '<div id="fields">'+fields.map(([k,t])=>'<label>'+t+'<textarea rows="'+(k==='result'?2:1)+'" data-key="'+k+'">'+esc(state[k])+'</textarea></label>').join('')+'</div>'+
    '<p class="muted">'+sources.join('　')+'</p>'+
    (state.sections?'<button id="clearAI">清除生成章节</button>':'')+
-   (hosted?'<p class="muted">撰写时仅发送已确认正文、目的和文字资料。模型生成的分析需要人工检查。</p>':'<p class="muted">离线页面可导出 HTML 和进度。模型撰写及 Word 导出请在控制台运行。</p>')+
+   (hosted?'<p class="muted">撰写时发送已确认正文、目的和文字资料，逐句复核会再次发送引用的图文。模型生成的分析需要人工检查。</p>':'<p class="muted">离线页面可导出 HTML 和进度。模型撰写及 Word 导出请在控制台运行。</p>')+
    '<div class="row">'+(hosted?'<button id="persist">保存核对 JSON</button><button id="write" '+(canWrite?'':'disabled')+'>AI 撰写科学章节</button><button id="word">下载 Word</button>':'')+
    '<button id="export" class="primary">'+(partial?'保存部分核对版':'生成最终报告')+'</button></div><p id="notice" role="status"></p><div id="paper">'+paper(true)+'</div>');
  const refresh=()=>{$('paper').innerHTML=paper(true)};
@@ -382,7 +384,7 @@ function preview(final){
    const snap=JSON.stringify(state);
    const sections=await action('compose');
    if(snap!==JSON.stringify(state))throw Error('核对内容已变动，请重新生成。');
-   state.sections=sections;save();refresh();return '已检查引用编号和数字。请核对推论及单位。'
+   state.sections=sections;save();refresh();return '正文已逐句复核，规程对照需另行确认。请核对推论及单位。'
  });
  bind('word',async()=>{if(!partial&&!canWrite)throw Error('请先确认至少一条记录。');const blob=await action('word');download(partial?'partial_report.docx':'final_report.docx',blob,blob.type)});
  bind('export',async()=>{

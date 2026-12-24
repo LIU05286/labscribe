@@ -395,7 +395,7 @@ class ConsoleStore:
                 raise ConsoleError("模型地址发生变化，请核对设置后重试")
             url,model,key,extra = VideoPipeline(options,api_key=token)._resolve_model_credentials()
             provider = OpenAICompatibleProvider(base_url=url,model=model,api_key=key,extra_payload=extra)
-            return compose(Meter(provider,root,[model,url,extra]),rows,options.materials,state.get("purpose"))
+            return compose(Meter(provider,root,[model,url,extra]),rows,options.materials,state.get("purpose"),root)
         validate_sections(state.get("sections",{}),rows)
         if action=="word":
             return word(state,rows,options.materials)

@@ -58,16 +58,34 @@ def validate_sections(obj, rows):
     return checked
 
 
-def compose(provider, rows, materials, purpose):
+def compose(provider, rows, materials, purpose, root=None):
+    from .audit import audit,compare,retrieve
     facts = {r["id"]:r["text"] for r in rows if r["status"]=="ok"}
     if not facts:
         raise ValueError("请先确认至少一条事实")
     context = {k:v for k,v in (materials or {}).items() if k!="instrument"}
+    hits=retrieve(context.pop("background",{}),str(purpose)+" "+" ".join(facts.values()))
+    protocol=context.pop("protocol",{})
+    comparison=compare(provider,protocol,facts)
+    context["literature"]=hits
     data = {"confirmed":facts,"purpose":purpose,"references":context}
-    raw = request_json(provider,PROMPT,json.dumps(data,ensure_ascii=False))
+    raw = request_json(provider,PROMPT+'不生成规程对照。各章另给 citations 数组，用到文献须列出对应 B 编号，否则填空数组。', json.dumps(data,ensure_ascii=False))
     checked = validate_sections(raw,rows)
     if not checked:
         raise ValueError("模型没有生成可核验的章节")
+    checked.pop("规程对照",None)
+    if not checked:
+        raise ValueError("没有可用章节")
+    for name,section in checked.items():
+        keys=raw[name].get("citations",[])
+        if not isinstance(keys,list) or any(not isinstance(k,str) or k not in hits for k in keys):
+            raise ValueError("无效的背景文献编号")
+        section["sources"]=[hits[k] for k in keys]
+    if root is not None:
+        audit(provider,root,checked,rows)
+    if comparison:
+        checked["规程对照"]={"text":"规程比对清单，独立于实验结果","refs":list(facts),
+                             "comparison":comparison}
     return checked
 
 
@@ -87,6 +105,11 @@ def word(state, rows, materials):
         doc.add_paragraph(str(state["purpose"]))
     for name,section in validate_sections(state.get("sections",{}),rows).items():
         doc.add_heading(name,1)
+        original=state["sections"][name]
+        for item in original.get("comparison",[]):
+            doc.add_paragraph(item)
+        for src in original.get("sources",[]):
+            doc.add_paragraph("文献依据　"+src["source"])
         doc.add_paragraph(section["text"]+"  ["+", ".join(section["refs"])+"]")
     for status,title in [("ok","已确认的实验记录"),("hold","保留疑点"),("","未核对")]:
         group = [r for r in rows if r["status"]==status]

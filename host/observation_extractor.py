@@ -23,6 +23,7 @@ support 只允许 direct（直接可见）、partial（间接、遮挡或字迹�
 每个图片引用必须有对应的判断。只凭语音时 frames 为空对象。对看不清或相互矛盾的信息填写 review。
 对每条事实另给出 speech_relation 和 temporal_relation，分别判断口述与画面、前后画面是否一致。
 允许 same、conflict、unknown，不足时填 unknown。遮挡或缺帧不算矛盾。将遮挡、标签和单位的可辨程度写入 reason。
+每张图的判断可附 occluded 布尔值。能定位时附 box=[左,上,右,下]，均为相对图像宽高的 0 到 1 坐标。
 示例 {"observations":[{"kind":"equipment","subject":"左侧容器名称","value":"疑似烧杯","text":"左侧容器疑似烧杯","evidence":["F001"],"frames":{"F001":{"support":"partial","reason":"仅看到容器边缘"}},"review":"请确认容器名称"}]}"""
 LABELS = {"operation": "操作", "phenomenon": "现象或状态", "measurement": "测量", "equipment":"器材", "material":"材料"}
 
@@ -64,6 +65,13 @@ def validate_observations(payload: dict, evidence: dict) -> list[dict]:
                     or detail.get("support") not in ("direct", "partial", "none")
                     or not isinstance(detail.get("reason"), str) or not detail["reason"].strip()):
                 raise ValueError(f"invalid frame assessment: {key}")
+            box=detail.get("box")
+            if box is not None and (not isinstance(box,list) or len(box)!=4 or
+                    any(type(v) not in (int,float) or not 0<=v<=1 for v in box)
+                    or box[2]<=box[0] or box[3]<=box[1]):
+                detail.pop("box",None)
+            if not isinstance(detail.get("occluded"),bool):
+                detail.pop("occluded",None)
         for field in ("speech_relation","temporal_relation"):
             val = item.get(field,"unknown")
             if val not in ("same","unknown","conflict"):

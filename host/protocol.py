@@ -38,11 +38,13 @@ def parse_file(name, data, role):
         if not series:
             raise ValueError("未读到数据")
         return {"file":name,"axes":[str(c) for c in header[:2]],"values":series}
+    chunks=[]
     if ext==".pdf":
         from pypdf import PdfReader
         pages = PdfReader(io.BytesIO(data)).pages
-        text = "\n".join(f"[p.{i}] {v}" for i,page in enumerate(pages,1)
-                         if (v:=page.extract_text().strip()))
+        chunks=[{"label":f"第 {i} 页","text":v} for i,page in enumerate(pages,1)
+                if (v:=page.extract_text().strip())]
+        text="\n".join(c["text"] for c in chunks)
     elif ext==".docx":
         from docx import Document
         text = "\n".join(p.text for p in Document(io.BytesIO(data)).paragraphs)
@@ -52,6 +54,8 @@ def parse_file(name, data, role):
         raise ValueError("支持 TXT、MD、PDF 和 DOCX")
     if not text.strip():
         raise ValueError("没有可提取的文字，扫描件请先 OCR")
+    if role=="background":
+        return {"file":name,"pages":chunks or [{"label":"正文","text":text}]}
     return {"file":name,"text":text[:16000],"truncated":len(text)>16000}
 
 

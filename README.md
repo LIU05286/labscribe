@@ -1,5 +1,7 @@
 # LabScribe
 
+[C 部分工作流程图与评分说明](WORKFLOW.md)
+
 本地 C 部分改版请先看 [修改摘要与启动说明](EDIT_SUMMARY.md)。额外依赖见 requirements-review.txt。可用 python review_demo.py 打开更新后的核对页。
 
 LabScribe Windows x64 工作目录（源码、配置、文档与阶段交付物）。
