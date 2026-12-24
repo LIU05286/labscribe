@@ -27,7 +27,7 @@ if __name__ == '__main__':
             for cam in ('AB' if dual else 'A'):
                 src = sample/cam if dual else data/'C部分_1123视频实跑_76帧'
                 dst = Path(tmp)/cam
-                shutil.copytree(src/'frames',dst/'frames')
+                shutil.copytree(data/'C部分_1123视频实跑_76帧'/'frames',dst/'frames')
                 shutil.copy(src/'timeline.json',dst)
             if dual:
                 build_report(a, observations=sample/'A/observations.json', camera_b=b,
@@ -40,6 +40,6 @@ if __name__ == '__main__':
                     raise RuntimeError('Replay differs: '+name)
             sources=json.loads((out/'sources.json').read_bytes())
             for cam, row in sources.items():
-                row['root']=os.path.relpath(sample/cam if dual else data/'C部分_1123视频实跑_76帧',out)
+                row['root']=os.path.relpath(data/'C部分_1123视频实跑_76帧',out)
             (out/'sources.json').write_text(json.dumps(sources,ensure_ascii=False,indent=2),encoding='utf-8')
     print('PASS: single + dual',output)

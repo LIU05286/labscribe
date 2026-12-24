@@ -105,10 +105,8 @@ PYTHONPATH=src python3 -m host.report_video artifacts/cam-a \
 离线复现模拟双路，使用已有标注，不请求模型。
 
 ```bash
-D="deliverables/C部分_报告核对/模拟双路"
-PYTHONPATH=src python3 -m host.report_video "$D/A" --camera-b "$D/B" \
-  --observations "$D/A/observations.json" --observations-b "$D/B/observations.json" \
-  --simulation --tolerance 3 --output artifacts/replay
+python3 -B replay.py
+
 ```
 
 [查看样例和核对说明](../deliverables/C部分_报告核对/README.md)

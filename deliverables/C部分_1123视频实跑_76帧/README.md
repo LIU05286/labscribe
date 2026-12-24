@@ -8,14 +8,14 @@
 
 [F041，82.50 秒](frames/F041.jpg) 为新增证据，可见镊状器材尖端靠近管口处的白色材料。气泡、物料名称、用量等仍需确认。
 
-从 `labscribe-main` 运行下面的命令，可把该视频重跑到新的输出目录。观察 JSON 与此次视频和选帧参数配套。新视频的补帧时间应根据其画面重新选择。
+将原视频放在仓库上一级目录，从仓库根目录 运行下面的命令，可把该视频重跑到新的输出目录。观察 JSON 与此次视频和选帧参数配套。新视频的补帧时间应根据其画面重新选择。
 
 ```bash
 PYTHONPATH=src python3 -m host.process_video ../Videos2026-11-23_145600_469.mp4 \
   --out artifacts/member-c/replay-76 --title '实验装置操作记录' \
   --max-frames 76 --anchor 82.5 \
-  --asr '../deliverables/C部分_1123视频实跑_76帧/asr.json' \
-  --observations '../deliverables/C部分_1123视频实跑_76帧/observations.json'
+  --asr 'deliverables/C部分_1123视频实跑/asr.json' \
+  --observations 'deliverables/C部分_1123视频实跑_76帧/observations.json'
 ```
 
 [原 32 帧报告](../C部分_1123视频实跑/report.md) · [帧数评测](../C部分_抽帧对照/original-selector-sweep.md)

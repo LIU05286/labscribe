@@ -35,7 +35,7 @@ def main():
     for cam in ("AB" if dual else "A"):
         src = sample/cam if dual else data/"C部分_1123视频实跑_76帧"
         dest = out/cam
-        shutil.copytree(src/"frames",dest/"frames")
+        shutil.copytree(data/"C部分_1123视频实跑_76帧"/"frames",dest/"frames")
         shutil.copy(src/"timeline.json",dest)
     build_report(out/"A",output=out,simulation=dual,tolerance=3,
                  observations=sample/"A/observations.json" if dual else sample/"observations.json",
