@@ -179,7 +179,7 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const time=t=>(t<0?'−':'')+String(Math.floor(Math.abs(t)/60)).padStart(2,'0')+':'+(Math.abs(t)%60).toFixed(2).padStart(5,'0');
 const relations={unseen:'均无直接证据',same:'两路表述一致',limited:'单路可见',uncertain:'需对照',conflict:'两路冲突',single:'单机位',unmatched:'另一路未匹配'};
 const statuses={ok:'已确认',hold:'保留疑点',drop:'已排除'};
-const source=D.info.simulation?'模拟双路 · 同一视频错时取帧':cams.length===2?'双机位':'单机位 · 未接入 B';
+const source=(D.info.preview_only?'X 为原片补帧，R 为局部图，均未评分 · ':'')+(D.info.simulation?'模拟双路 · 同一视频错时取帧':cams.length===2?'双机位':'单机位 · 未接入 B');
 const tag=(txt,cl='')=>'<span class="tag '+cl+'">'+esc(txt)+'</span>';
 const grade=(cam,r)=>tag(cam+' '+(!r?'无匹配':r.score==null?(Object.keys(r.frames).length?'未评分':'仅语音'):r.score+'/2'),'s'+r?.score);
 const grades=e=>cams.map(c=>grade(c,e.views[c])).join(' ')+(e.combined_index!=null?tag('综合 '+e.combined_index):'');

@@ -17,9 +17,17 @@ from host.report_video import build_report
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--single",action="store_true")
-    parser.add_argument("--model",help="Optional local Ollama vision model for writing only")
+    parser.add_argument("--model",help="Optional local Ollama vision model for writing and, with --video, visual rechecks")
     parser.add_argument("--no-browser",action="store_true")
+    parser.add_argument("--video",type=Path,help="Original 1123 MP4 for FFmpeg rechecks")
+    parser.add_argument("--build-only",action="store_true")
+    parser.add_argument("--port",type=int,default=8766)
     args = parser.parse_args()
+    if args.video:
+        import hashlib
+        with args.video.open("rb") as stream:
+            if hashlib.file_digest(stream,"sha256").hexdigest() != "f62f75bfe670642796520b2f85f05aeb9297be6e152269e3889adbe08e6cf20d":
+                parser.error("请使用与示例时间轴对应的原始录像")
     data = ROOT/"deliverables"
     source = data/"C部分_报告核对"
     dual = not args.single
@@ -38,13 +46,19 @@ def main():
         shutil.copytree(data/"C部分_1123视频实跑_76帧"/"frames",dest/"frames")
         shutil.copy(src/"timeline.json",dest)
     build_report(out/"A",output=out,simulation=dual,tolerance=3,
+                 videos=dict.fromkeys("AB", args.video) if args.video else None,
+                 recheck_limit=50 if args.video else 0,
+                 model=args.model if args.video else None,base_url=opts.base_url,
                  observations=sample/"A/observations.json" if dual else sample/"observations.json",
                  camera_b=out/"B" if dual else None,
                  observations_b=sample/"B/observations.json" if dual else None)
     shutil.copy(out/"draft_report.html",out/"review.html")
-    server = create_console_server(port=0,output_root=home,video_dir=home.parent/"demo-videos",
+    if args.build_only:
+        return
+    server = create_console_server(port=args.port,output_root=home,video_dir=home.parent/"demo-videos",
                                    settings_path=home.parent/"demo-settings.json")
     url = f"http://127.0.0.1:{server.server_port}/sessions/{out.name}/files/review.html"
+    server.demo_url = f"/sessions/{out.name}/files/review.html"
     print(url,flush=True)
     if not args.no_browser:
         webbrowser.open(url)

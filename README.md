@@ -1,5 +1,12 @@
 # LabScribe
 
+## 本机启动与离线演示
+
+- [下载离线演示包](deliverables/LabScribe-demo.zip)，解压后用浏览器打开 review.html。19 条候选记录中有 13 条需重点核对。包内含原始关键帧、补帧、语音转写、评分、实验记录和两组复查日志。浏览器可直接核对、导出 HTML 与进度。Word 和 AI 撰写需要本地服务。
+- macOS 准备好依赖后双击根目录的“启动LabScribe.command”，保留终端窗口。正式站 http://127.0.0.1:8765/ ，演示站 http://127.0.0.1:8766/ 。可用 LABSCRIBE_PYTHON 指定 Python。单独启动正式站用 `PYTHONPATH=src:. python3 -m labscribe.desktop`，演示站用 `python3 review_demo.py`。
+- 演示站默认加载已保存的识别记录。把 Videos2026-11-23_145600_469.mp4 放在仓库或上一级目录，安装 FFmpeg 后，启动脚本会自动补帧。也可运行 `python3 review_demo.py --video Videos2026-11-23_145600_469.mp4`。追加 `--model 本地视觉模型名` 才会调用本机 Ollama 复查和匹配。
+- 离线包由同一视频错时取帧生成，X 开头的 136 张邻帧及局部图未经过视觉模型复判，不计入证据分。相比旧版减少的 3 条提示来自合并规则修正。原始录像和模型权重未打包。
+
 [C 部分工作流程图与评分说明](WORKFLOW.md)
 
 本地 C 部分改版请先看 [修改摘要与启动说明](EDIT_SUMMARY.md)。额外依赖见 requirements-review.txt。可用 python review_demo.py 打开更新后的核对页。

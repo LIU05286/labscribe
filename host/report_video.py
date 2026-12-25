@@ -33,7 +33,7 @@ def build_report(root: Path, *, observations=None, model=None, base_url=None, re
     out = output or (root / "dual-report" if camera_b else root)
     out.mkdir(parents=True, exist_ok=True)
     provider = None
-    if not observations:
+    if not observations or (model and videos and recheck_limit):
         if not model or not base_url:
             raise ValueError("pass an observations file or both --model and --base-url")
         provider = OpenAICompatibleProvider(base_url=base_url, model=model,
@@ -56,7 +56,7 @@ def build_report(root: Path, *, observations=None, model=None, base_url=None, re
             for pic in evidence.values():
                 if pic["type"]=="image":
                     pic["quality"] = quality(path/pic["path"])
-        if provider and recheck_limit and videos and videos.get(cam):
+        if recheck_limit and videos and videos.get(cam):
             original_times = [[evidence[k]["start_s"] for k in (r["frames"].keys() or r["evidence"])] for r in rows]
             recheck(path,videos[cam],rows,evidence,provider,recheck_limit)
             write_json(path/"evidence_index.json",evidence)
@@ -67,7 +67,7 @@ def build_report(root: Path, *, observations=None, model=None, base_url=None, re
             keys = row["frames"].keys() or [k for k in row["evidence"] if evidence[k]["type"] == "image"]
             times = [evidence[k]["start_s"] + (offset_b if cam == "B" else 0)
                      for k in keys or row["evidence"]]
-            if provider and recheck_limit and videos and videos.get(cam):
+            if recheck_limit and videos and videos.get(cam):
                 times = [t+(offset_b if cam=="B" else 0) for t in original_times[row_num]]
             graded = dict(score(row, evidence), times=times)
             if not legacy:
@@ -78,6 +78,10 @@ def build_report(root: Path, *, observations=None, model=None, base_url=None, re
                 if any(q["brightness"]<25 or q["brightness"]>235 or q["edge_std"]<5
                        for q in graded["diagnostics"]["quality"] if q):
                     graded["review"] += " 存在过暗、过亮或低细节画面，请核对。"
+            # Unassessed stills are visible for review but cannot affect scores or pairing.
+            for key in graded.pop("preview_keys", []):
+                graded["frames"][key] = {"score": None, "reason": "原片补帧，未经模型判断，不计分"}
+                graded["evidence"].append(key)
             groups[cam].append(graded)
         write_json(out / f"scored_{cam}.json", groups[cam])
     events = fuse(groups["A"], groups.get("B"), tolerance, provider)
@@ -85,6 +89,8 @@ def build_report(root: Path, *, observations=None, model=None, base_url=None, re
             "simulation": simulation, "offset_b": offset_b, "tolerance": tolerance,
             "reference_context_provided": bool(reference and provider),
             "cameras": list(roots)}
+    if videos and recheck_limit and not provider:
+        info["preview_only"] = True
     meta = primary.meta.to_dict()
     save_note(out, meta, events, info)
     write_json(out / "sources.json", {cam: {"root": str(path), "index": indexes[cam]}

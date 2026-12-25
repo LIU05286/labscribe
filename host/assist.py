@@ -123,7 +123,7 @@ def recheck(path, video, rows, evidence, provider, limit):
                     frame = directory / (key+".jpg")
                     frame.unlink(missing_ok=True)
                     subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",str(ts),"-i",str(video),
-                                    "-frames:v","1","-q:v","2",str(frame)],check=True,timeout=30)
+                                    "-frames:v","1","-pix_fmt","yuvj420p","-q:v","2",str(frame)],check=True,timeout=30)
                     if not frame.exists():
                         continue
                     candidates[key] = dict(type="image", start_s=ts, parent=None,
@@ -142,7 +142,7 @@ def recheck(path, video, rows, evidence, provider, limit):
                         content=[{"type":"text","text":row["text"]+" "+row["review"]},
                                  {"type":"image_url","image_url":{"url":load_image_data_url(frame)}}]
                         try:
-                            reply=provider.validated([prompt,content],lambda:request_json(provider,prompt,content))
+                            reply=provider.validated([prompt,content],lambda:request_json(provider,prompt,content)) if provider else {}
                             box=reply.get("box") if isinstance(reply,dict) else None
                         except (ValueError,RuntimeError,TimeoutError):
                             box=None
@@ -167,6 +167,12 @@ def recheck(path, video, rows, evidence, provider, limit):
                 for k,f in pictures:
                     content.extend([{"type":"text","text":k},{"type":"image_url",
                                    "image_url":{"url":load_image_data_url(f)}}])
+                if provider is None:
+                    evidence.update(candidates)
+                    row.setdefault("preview_keys", []).extend(candidates)
+                    item["added"].extend(candidates)
+                    item["mode"] = "ungraded"
+                    continue
                 def assess():
                     reply = request_json(provider,prompt,content)
                     if not isinstance(reply,dict) or set(reply)!=set(candidates) or any(
@@ -188,7 +194,8 @@ def recheck(path, video, rows, evidence, provider, limit):
             except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
                 item["failure"] = type(exc).__name__
                 break
-        row["review"] = row["review"] or "自动复查过此项，请对照原始证据。"
+        if item.get("failure"):
+            row["review"] = (row["review"] + " 补帧复查失败，请对照原始证据。").strip()
     write_json(path / "recheck.json", log)
 
 

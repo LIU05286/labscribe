@@ -93,6 +93,10 @@ def combine(views, relation):
         elif relation=="same" and all(r["index"] is not None for r in records):
             low=min(r["index"] for r in records)
             index=round(index+(100-index)*low/500)
+        if relation == "same" and index is not None and index >= 70 and best["score"] == 2:
+            if not any(r.get(k) == "conflict" for r in records
+                       for k in ("speech_relation", "temporal_relation")):
+                questions = [q for q in questions if q != "综合证据分偏低，请核对原始记录。"]
         measurement["combined_index"]=index
     return {**measurement, "kind": best["kind"], "subject": best["subject"], "text": text,
             "start_s": min(t for r in records for t in r["times"]),

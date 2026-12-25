@@ -54,3 +54,18 @@ class EvidenceTests(unittest.TestCase):
                 self.assertIn("p2", out["摘要"]["sources"][0]["source"])
                 self.assertIn("一致", out["规程对照"]["comparison"][0])
                 self.assertTrue((root/"sentence_audit.json").exists())
+
+class MergedReviewTests(unittest.TestCase):
+    def test_only_remove_obsolete_prompt(self):
+        from host.evidence_fusion import combine
+        a = dict(kind="operation", subject="夹具", text="调整夹具", times=[2],
+                 score=1, index=58, review="综合证据分偏低，请核对原始记录。", evidence=["F001"])
+        b = dict(a, score=2, index=92, review="")
+        views = {"A": a, "B": b}
+        self.assertFalse(combine(views, "same")["review"])
+        self.assertTrue(combine(views, "conflict")["review"])
+        self.assertTrue(combine({"A":a}, "single")["review"])
+        b["review"] = "请确认夹具型号"
+        self.assertEqual(combine(views, "same")["review"], b["review"])
+        a["speech_relation"] = "conflict"
+        self.assertIn(a["review"], combine(views, "same")["review"])

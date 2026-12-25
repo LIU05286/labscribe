@@ -623,6 +623,11 @@ class ConsoleHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802 - stdlib HTTP handler API
         path = urlparse(self.path).path
         try:
+            if path == "/" and getattr(self.server, "demo_url", None):
+                self.send_response(302)
+                self.send_header("Location", self.server.demo_url)
+                self.end_headers()
+                return
             if path == "/":
                 self._send(200, CONSOLE_PAGE.encode("utf-8"), "text/html; charset=utf-8")
                 return
