@@ -23,7 +23,9 @@ LabScribe Windows x64 工作目录（源码、配置、文档与阶段交付物�
 - `deliverables/`：阶段性实跑结果、核对材料与方案文档
 - `verify.py`：运行环境自检脚本
 - `portable-manifest.json`：便携版依赖版本、官方下载地址与模型 SHA-256 清单
-- 更多文档：[`使用说明.txt`](使用说明.txt)、[`UI开发指南.md`](UI开发指南.md)、[`交接报告.md`](交接报告.md)
+- [UI 开发指南](docs/UI开发指南.md) · [历史测试记录](deliverables/交接报告.md) · [离线演示](deliverables/index.html)
+
+源码版请按下文安装依赖。仅完整 Windows 便携包可双击 LabScribe.exe。分享前请排除 userdata、API Key 和 SSH 私钥。
 
 ---
 

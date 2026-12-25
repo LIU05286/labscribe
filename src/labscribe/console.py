@@ -40,8 +40,6 @@ LOG_ROUTE = re.compile(r"^/api/sessions/([A-Za-z0-9_-]+)/log$")
 FINAL_REPORT_ROUTE = re.compile(r"^/api/sessions/([A-Za-z0-9_-]+)/final-report$")
 FILE_ROUTE = re.compile(r"^/sessions/([A-Za-z0-9_-]+)/files/(.+)$")
 DEMO_FILES = {
-    "开始使用.html",
-    "交接报告.md",
     "Videos2026-11-23_145600_469.mp4",
     "host/README.md",
 }
@@ -665,8 +663,15 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                 self._send(200, artifact.read_bytes(), content_type)
                 return
             if path == "/demo" or path.startswith("/demo/"):
-                rel = unquote(path[len("/demo/"):]) if path.startswith("/demo/") else "开始使用.html"
-                rel = rel.lstrip("/") or "开始使用.html"
+                if unquote(path) in {"/demo", "/demo/", "/demo/开始使用.html"}:
+                    self.send_response(302)
+                    self.send_header("Location", "/demo/deliverables/index.html")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                rel = unquote(path[len("/demo/"):]).lstrip("/")
+                if rel == "交接报告.md":
+                    rel = "deliverables/交接报告.md"
                 if rel in DEMO_FILES or rel.startswith("deliverables/"):
                     root = ROOT.resolve()
                     target = (root / rel).resolve()

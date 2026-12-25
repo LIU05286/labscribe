@@ -13,7 +13,7 @@
 | `src/labscribe/console_page.py` | **桌面控制台主页面** | 整个页面写在 Python 变量 `CONSOLE_PAGE = r"""..."""` 中。包含顶部栏、Session 列表、新建实验（本地视频/双机位/RDK 实时）、实验详情与日志、设置弹窗（多模型商卡片与模型目录）。 |
 | `host/review.html` | **交互式证据核验页模板** | 用于「原子事实与交互核验」模式（含单/双机位）。同时也通过内部的 `buildFinalDoc()` 函数生成最终报告 `final_report.html`。 |
 | `src/labscribe/review.py` | **只读证据核验页模板** | 用于「标准科学报告」模式，页面写在 `_PAGE = """..."""` 中（左侧 Markdown 报告，右侧代表帧/ROI/旁白）。 |
-| `开始使用.html` | **离线演示入口页** | 点击控制台右上角「离线演示」打开的静态说明页（可选美化）。 |
+| `deliverables/index.html` | **离线演示入口页** | 点击控制台右上角「离线演示」打开的静态说明页（可选美化）。 |
 
 ### 请勿改动的文件
 - `src/labscribe/console.py`、`pipeline.py`、`preferences.py`、`desktop.py` 等后端文件（如确需新增字段/接口，请先与后端同学对齐）。
@@ -118,7 +118,7 @@ $h = Get-Content host\review.html -Raw -Encoding UTF8; (($h -split '<script>',2)
 | `GET /api/sessions/<id>/log` | 读取末尾运行日志 | 返回 `{log}` |
 | `GET /sessions/<id>/files/<path>` | 读取实验产物 | 如 `review.html`、`final_report.html`、`report/scientific.md`、`report.md`、`timeline.json` |
 | `POST /api/sessions/<id>/final-report` | 保存最终报告 HTML | 请求体为完整 HTML 文本（`text/html;charset=utf-8`），由 `host/review.html` 调用 |
-| `GET /demo/<path>` | 打开离线演示静态文件 | 白名单只读路由，默认 `/demo/` 指向 `开始使用.html` |
+| `GET /demo/<path>` | 打开离线演示静态文件 | 白名单只读路由，默认 `/demo/` 指向 `deliverables/index.html` |
 | `POST /api/shutdown` | 关闭桌面后台进程 | 仅本机回环可调用 |
 
 ### 2. 模板占位符与数据结构
